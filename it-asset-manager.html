@@ -6,12 +6,13 @@
 <title>ระบบบริหารทรัพย์สินไอที</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal-theme.css">
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
   :root{
-    --bg:#F5F6F8; --surface:#FFFFFF; --ink:#1B2430; --muted:#64748B; --hint:#8A93A1;
-    --border:#E2E5EA; --border2:#D8DBE0; --accent:#1D9E75; --accent-dark:#0B2B26; --accent-mid:#0F5C4A;
+    --bg:#f4f7fb; --surface:#FFFFFF; --ink:#0f172a; --muted:#64748B; --hint:#8A93A1;
+    --border:#e2e8f0; --border2:#cbd5e1; --accent:#10b981; --accent-dark:#0f172a; --accent-mid:#059669;
     --green-bg:#EAF3DE; --green-fg:#27500A; --green-dot:#639922;
     --amber-bg:#FAEEDA; --amber-fg:#633806; --amber-dot:#BA7517;
     --red-bg:#FCEBEB; --red-fg:#791F1F; --red-dot:#E24B4A;
@@ -229,15 +230,16 @@ function renderShell(){
   const app = document.getElementById("app");
   app.innerHTML = `
     <div style="min-height:100vh;">
-      <header style="background:var(--accent-dark);padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+      <header class="portal-nav" style="padding:18px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;position:sticky;top:0;z-index:50;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <a href="index.html" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.08);color:#9FE1CB;text-decoration:none;border:1px solid rgba(255,255,255,0.15);transition:background 0.2s;" title="กลับหน้าหลัก">
-            ${icon('home',20)}
+          <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
+            ${icon('home',18)}
+            <span>หน้าหลัก</span>
           </a>
-          <div style="width:40px;height:40px;border-radius:8px;background:var(--accent-mid);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#9FE1CB;">${icon('package',22)}</div>
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#6ee7b7;">${icon('package',22)}</div>
           <div>
             <h1 style="margin:0;font-size:19px;font-weight:700;color:#fff;letter-spacing:.2px;">ระบบบริหารทรัพย์สินไอที</h1>
-            <p style="margin:0;font-size:12.5px;color:#9FE1CB;">ติดตามผู้ถือครอง ฝ่าย/ชป. และประวัติการโอนย้ายอุปกรณ์</p>
+            <p style="margin:0;font-size:12.5px;color:#94a3b8;">ติดตามผู้ถือครอง ฝ่าย/ชป. และประวัติการโอนย้ายอุปกรณ์</p>
           </div>
         </div>
         <button id="btn-add" class="btn-primary">${icon('plus',17)} เพิ่มทรัพย์สิน</button>

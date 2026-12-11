@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#4AA79D">
+<meta name="theme-color" content="#0f172a">
 <title>ตารางเวรทำความสะอาดพื้นที่รับผิดชอบ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal-theme.css">
 <style>
   :root{
     --teal:#9FE0DA;
@@ -14,9 +16,9 @@
     --teal-deep:#4AA79D;
     --yellow:#FFEBA8;
     --yellow-line:#EAD27E;
-    --ink:#3A4750;
-    --line:#DCE9E7;
-    --bg:#F2FAF8;
+    --ink:#0f172a;
+    --line:#e2e8f0;
+    --bg:#f4f7fb;
     --card:#ffffff;
     --accent:#FFCBA1;
     --accent-dark:#F5A868;
@@ -47,13 +49,17 @@
     font-family:"Sarabun","Tahoma",sans-serif;
     background:var(--bg);
     color:var(--ink);
+    padding:0;
+  }
+  .wrap{
+    max-width:1400px;
+    margin:0 auto;
     padding:24px;
-    padding-top:max(24px, env(safe-area-inset-top));
     padding-bottom:max(24px, env(safe-area-inset-bottom));
     padding-left:max(24px, env(safe-area-inset-left));
     padding-right:max(24px, env(safe-area-inset-right));
   }
-  .wrap{max-width:1400px;margin:0 auto;}
+  @media print { .portal-nav { display:none !important; } }
   .toolbar{
     display:flex;
     flex-wrap:wrap;
@@ -312,6 +318,20 @@
     }
   });
 </script>
+<nav class="portal-nav" style="position:sticky;top:0;z-index:50;color:#fff;">
+  <div style="max-width:1400px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
+        <span style="font-size:15px;line-height:1;">←</span>
+        <span>หน้าหลัก</span>
+      </a>
+      <div>
+        <h1 style="margin:0;font-size:17px;font-weight:700;color:#fff;line-height:1.2;">ตารางเวรทำความสะอาดพื้นที่รับผิดชอบ</h1>
+        <p style="margin:2px 0 0;font-size:12px;color:#94a3b8;">ฝ่ายสื่อสาร บก.ควบคุม 2</p>
+      </div>
+    </div>
+  </div>
+</nav>
 <div class="wrap">
 
   <div class="toolbar">

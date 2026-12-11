@@ -12,6 +12,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
     <script src="https://static.line-scdn.net/liff/edge/v2/sdk.js"></script>
     
+    <link rel="stylesheet" href="portal-theme.css">
     <style>
         body { font-family: 'Sarabun', sans-serif; background-color: #f8fafc; }
         .status-pending { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
@@ -25,14 +26,15 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
-    <nav class="bg-[#1e293b] text-white shadow-xl sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <a href="index.html" class="bg-orange-500/20 p-2 rounded-xl border border-orange-500/30 hover:bg-orange-500/40 transition-all">
-                    <i class="ph-bold ph-arrow-left text-xl text-orange-400"></i>
+    <nav class="portal-nav text-white sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 sm:gap-4">
+                <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
+                    <i class="ph-bold ph-arrow-left text-orange-400"></i>
+                    <span class="hidden sm:inline">หน้าหลัก</span>
                 </a>
                 <div>
-                    <h1 class="font-bold text-lg leading-none text-white">ระบบแจ้งซ่อม</h1>
+                    <h1 class="font-bold text-base sm:text-lg leading-none text-white tracking-tight">ระบบแจ้งซ่อม</h1>
                     <span class="text-[10px] text-slate-400 font-medium tracking-widest uppercase">Repair Request System</span>
                 </div>
             </div>

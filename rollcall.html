@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>เช็คยอด บก.ควบคุม 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal-theme.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/12.3.0/firebase-app-compat.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/12.3.0/firebase-database-compat.min.js"></script>
 <style>
 :root{
-  --bg:#F4F6F5;
+  --bg:#f4f7fb;
   --panel:#FFFFFF;
-  --panel2:#F7F9F8;
-  --line:#E1E6E3;
-  --line-strong:#CBD3CE;
-  --txt:#1E2A24;
-  --txt-dim:#5C6B62;
-  --txt-faint:#94A09A;
+  --panel2:#f8fafc;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --txt:#0f172a;
+  --txt-dim:#64748b;
+  --txt-faint:#94a3b8;
   --sage:#4F8B5B;
   --sage-dim:#3D7048;
   --sage-tint:#E7F3E9;
@@ -46,19 +47,24 @@
 body{
   background:var(--bg);
   color:var(--txt);
-  font-family:'Anuphan', sans-serif;
+  font-family:'Sarabun', sans-serif;
   -webkit-font-smoothing:antialiased;
   padding-bottom:80px;
 }
-.mono{font-family:'Kanit',sans-serif;}
+.mono{font-family:'Sarabun',sans-serif;}
 .wrap{max-width:880px; margin:0 auto; padding:0 16px;}
 
 /* ===== HEADER ===== */
 .topbar{
   position:sticky; top:0; z-index:50;
-  background:rgba(244,246,245,0.92);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
+  background-color:#0f172a;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size:32px 32px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 10px 25px -10px rgba(15,23,42,0.35);
+  color:#fff;
 }
 .topbar-inner{
   max-width:880px; margin:0 auto; padding:14px 16px;
@@ -69,26 +75,26 @@ body{
   width:36px; height:36px; border-radius:10px;
   background:var(--sage);
   display:flex; align-items:center; justify-content:center;
-  font-weight:800; font-size:14px; color:#fff; font-family:'Kanit',sans-serif;
+  font-weight:800; font-size:14px; color:#fff; font-family:'Sarabun',sans-serif;
   flex-shrink:0;
 }
-.brand-text h1{font-size:15px; font-weight:700; letter-spacing:-0.01em; line-height:1.2;}
-.brand-text p{font-size:11.5px; color:var(--txt-dim); margin-top:1px;}
+.brand-text h1{font-size:15px; font-weight:700; letter-spacing:-0.01em; line-height:1.2; color:#fff;}
+.brand-text p{font-size:11.5px; color:#94a3b8; margin-top:1px;}
 .topbar-right{display:flex; align-items:center; gap:8px;}
 .date-chip{
-  font-family:'Kanit',sans-serif; font-size:12px; color:var(--sage-dim);
-  background:var(--sage-tint); border:1px solid #CFE6D3;
+  font-family:'Sarabun',sans-serif; font-size:12px; color:#86efac;
+  background:rgba(79,139,91,0.22); border:1px solid rgba(134,239,172,0.28);
   padding:6px 10px; border-radius:8px; white-space:nowrap;
 }
 .admin-toggle{
   font-size:12px; font-weight:700; padding:6px 11px; border-radius:8px;
-  border:1px solid var(--line-strong); background:var(--panel); color:var(--txt-dim);
+  border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.08); color:#e2e8f0;
   cursor:pointer; white-space:nowrap;
   transition:color 0.18s, background 0.18s, border-color 0.18s, transform 0.15s, box-shadow 0.18s;
 }
 .admin-toggle:hover{
-  color:var(--txt); border-color:var(--txt-dim);
-  transform:translateY(-1px); box-shadow:0 2px 8px rgba(30,42,36,0.10);
+  color:#fff; border-color:rgba(255,255,255,0.35); background:rgba(255,255,255,0.16);
+  transform:translateY(-1px); box-shadow:0 2px 8px rgba(15,23,42,0.25);
 }
 .admin-toggle:active{ transform:translateY(0) scale(0.97); box-shadow:none; }
 .admin-toggle.on{background:var(--red); color:#fff; border-color:var(--red);}
@@ -107,7 +113,7 @@ body{
 .ring-label{
   position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
 }
-.ring-label .n{font-family:'Kanit',sans-serif; font-size:26px; font-weight:700; line-height:1; color:var(--txt);}
+.ring-label .n{font-family:'Sarabun',sans-serif; font-size:26px; font-weight:700; line-height:1; color:var(--txt);}
 .ring-label .d{font-size:11px; color:var(--txt-dim); margin-top:2px;}
 .hero-text{flex:1; min-width:180px;}
 .hero-text .eyebrow{font-size:11.5px; color:var(--sage); font-weight:600; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:4px;}
@@ -119,7 +125,7 @@ body{
   padding:7px 12px; font-size:12px; display:flex; align-items:center; gap:6px; box-shadow:var(--shadow);
 }
 .hstat .dot{width:7px; height:7px; border-radius:50%; flex-shrink:0;}
-.hstat b{font-family:'Kanit',sans-serif; font-weight:700;}
+.hstat b{font-family:'Sarabun',sans-serif; font-weight:700;}
 
 /* ===== SECTION HEADERS ===== */
 .section{margin-top:26px;}
@@ -157,7 +163,7 @@ body{
 .avatar{
   width:38px; height:38px; border-radius:10px; flex-shrink:0;
   display:flex; align-items:center; justify-content:center;
-  font-weight:700; font-size:13px; font-family:'Kanit',sans-serif;
+  font-weight:700; font-size:13px; font-family:'Sarabun',sans-serif;
   background:var(--panel2); color:var(--txt-dim); border:1px solid var(--line);
 }
 .pinfo{flex:1; min-width:0;}
@@ -207,8 +213,8 @@ table.sumtable thead th{
   font-size:10.5px; font-weight:700; color:var(--txt-dim); text-transform:uppercase; letter-spacing:0.01em;
   border-bottom:1px solid var(--line-strong); background:var(--panel2);
 }
-table.sumtable td{font-family:'Kanit',sans-serif; font-weight:500;}
-table.sumtable td:first-child{font-family:'Anuphan',sans-serif; font-weight:600;}
+table.sumtable td{font-family:'Sarabun',sans-serif; font-weight:500;}
+table.sumtable td:first-child{font-family:'Sarabun',sans-serif; font-weight:600;}
 table.sumtable tbody tr{border-bottom:1px solid var(--line);}
 table.sumtable tbody tr:last-child{border-bottom:none;}
 table.sumtable tbody tr.total-row{background:var(--panel2);}
@@ -241,10 +247,10 @@ tr.conscript-row.row-hidden{ display:none; }
 .field label{display:block; font-size:12px; color:var(--txt-dim); margin-bottom:6px; font-weight:600;}
 .field input, .field textarea, .field select{
   width:100%; background:var(--panel2); border:1px solid var(--line-strong); border-radius:9px;
-  padding:10px 12px; color:var(--txt); font-size:13.5px; font-family:'Kanit',sans-serif;
+  padding:10px 12px; color:var(--txt); font-size:13.5px; font-family:'Sarabun',sans-serif;
 }
 .field input:focus, .field textarea:focus, .field select:focus{outline:none; border-color:var(--sage);}
-.field .hint{font-size:11px; color:var(--txt-faint); margin-top:5px; line-height:1.5; font-family:'Anuphan',sans-serif;}
+.field .hint{font-size:11px; color:var(--txt-faint); margin-top:5px; line-height:1.5; font-family:'Sarabun',sans-serif;}
 .field .hint a{color:var(--violet);}
 .field-row{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
 
@@ -265,7 +271,7 @@ tr.conscript-row.row-hidden{ display:none; }
 
 .preview-box{
   background:var(--panel2); border:1px solid var(--line-strong); border-radius:10px; padding:14px 16px;
-  font-family:'Kanit',sans-serif; font-size:12px; line-height:1.7; color:var(--txt);
+  font-family:'Sarabun',sans-serif; font-size:12px; line-height:1.7; color:var(--txt);
   white-space:pre-wrap; word-break:break-word; max-height:380px; overflow-y:auto;
 }
 

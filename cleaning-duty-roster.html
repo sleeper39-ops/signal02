@@ -60,6 +60,96 @@
     padding-right:max(24px, env(safe-area-inset-right));
   }
   @media print { .portal-nav { display:none !important; } }
+  @keyframes portalPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .portal-title-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(4px);
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+    line-height: 1.3;
+  }
+  .portal-title-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #34d399;
+    animation: portalPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    flex-shrink: 0;
+  }
+  .group-run-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 10px;
+    min-height: 40px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .group-run-picker select {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    cursor: pointer;
+  }
+  .group-card.inactive-group {
+    opacity: 0.55;
+    border-style: dashed;
+  }
+  .inactive-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .cell-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .cell-mode-btn {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 8px;
+    min-height: 36px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .cell-mode-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  }
   .toolbar{
     display:flex;
     flex-wrap:wrap;
@@ -319,16 +409,19 @@
   });
 </script>
 <nav class="portal-nav" style="position:sticky;top:0;z-index:50;color:#fff;">
-  <div style="max-width:1400px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
-    <div style="display:flex;align-items:center;gap:12px;">
+  <div style="max-width:1400px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
       <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
         <span style="font-size:15px;line-height:1;">←</span>
         <span>หน้าหลัก</span>
       </a>
-      <div>
-        <h1 style="margin:0;font-size:17px;font-weight:700;color:#fff;line-height:1.2;">ตารางเวรทำความสะอาดพื้นที่รับผิดชอบ</h1>
-        <p style="margin:2px 0 0;font-size:12px;color:#94a3b8;">ฝ่ายสื่อสาร บก.ควบคุม 2</p>
+      <div class="portal-title-pill">
+        <span class="portal-title-dot"></span>
+        <span>ตารางเวรทำความสะอาดพื้นที่รับผิดชอบ</span>
       </div>
+    </div>
+    <div style="font-size:13px;color:#94a3b8;font-weight:500;">
+      ฝ่ายสื่อสาร บก.ควบคุม 2
     </div>
   </div>
 </nav>
@@ -338,6 +431,10 @@
     <button class="btn-main" id="btnEditWeeks">🗓️ แก้ไขสัปดาห์</button>
     <button class="btn-main" id="btnManageGroups">👥 จัดการกลุ่มเวร</button>
     <button class="btn-accent" id="btnAddArea">➕ เพิ่มพื้นที่</button>
+    <label class="group-run-picker" title="เลือกจำนวนกลุ่มที่ต้องการให้รันหมุนเวียนเวร">
+      <span>🔄 รันกลุ่ม:</span>
+      <select id="activeGroupCountSelect"></select>
+    </label>
     <span id="dbStatus" class="db-status db-status-checking" title="สถานะการเชื่อมต่อฐานข้อมูล">🔄 กำลังตรวจสอบฐานข้อมูล...</span>
     <div class="spacer"></div>
     <button class="btn-info" id="btnSaveImage">🖼️ บันทึกรูปภาพ</button>
@@ -358,7 +455,7 @@
     </table>
   </div>
 
-  <div class="groups-title">กลุ่มรายชื่อปฏิบัติเวร</div>
+  <div class="groups-title" id="groupsTitleText">กลุ่มรายชื่อปฏิบัติเวร</div>
   <div class="groups-grid" id="groupsGrid"></div>
 
 </div>
@@ -417,7 +514,7 @@
     <textarea id="areaNameInput"></textarea>
     <label>รูปแบบการจัดเวร</label>
     <div class="radio-group">
-      <label><input type="radio" name="areaType" value="rotate"> หมุนเวียนกลุ่ม 1–4</label>
+      <label><input type="radio" name="areaType" value="rotate"> หมุนเวียนกลุ่มตามจำนวนที่เลือก</label>
       <label><input type="radio" name="areaType" value="fixed"> ข้อความคงที่ / บุคคลประจำ</label>
     </div>
     <div class="hint">โหมด "หมุนเวียนกลุ่ม" ให้เลือกกลุ่มในแต่ละสัปดาห์จากตาราง หรือใช้ปุ่มหมุนเวียนอัตโนมัติ • โหมด "ข้อความคงที่" ให้พิมพ์ข้อความในตารางแต่ละช่องเอง</div>
@@ -431,38 +528,40 @@
   </div>
 </div>
 
-<!-- Cell edit modal (rotate) -->
-<div class="overlay" id="ovCellRotate">
-  <div class="modal" style="max-width:380px;">
-    <h2 id="cellRotateTitle">เลือกกลุ่มเวร</h2>
-    <select id="cellRotateSelect"></select>
-    <label style="margin-top:16px;">หมุนเวียนอัตโนมัติทั้งแถวจากสัปดาห์นี้</label>
-    <div class="row-flex">
-      <select id="autoDirection">
-        <option value="down">1 → 2 → 3 → 4 (วนขึ้น)</option>
-        <option value="up">4 → 3 → 2 → 1 (วนลง)</option>
-      </select>
-      <button class="btn-accent btn-sm" id="applyAutoRotate">ใช้เลย</button>
+<!-- Unified Cell edit modal (choose group or custom text) -->
+<div class="overlay" id="ovCellEdit">
+  <div class="modal" style="max-width:420px;">
+    <h2 id="cellEditTitle">แก้ไขช่องตาราง</h2>
+    <div class="cell-mode-tabs" role="tablist">
+      <button type="button" class="cell-mode-btn active" data-mode="group">👥 เลือกกลุ่มเวร</button>
+      <button type="button" class="cell-mode-btn" data-mode="text">✏️ พิมพ์ข้อความเอง</button>
     </div>
-    <div class="modal-actions">
-      <button class="btn-ghost" id="closeCellRotate">ยกเลิก</button>
-      <button class="btn-main" id="saveCellRotate">บันทึก</button>
-    </div>
-  </div>
-</div>
 
-<!-- Cell edit modal (fixed text) -->
-<div class="overlay" id="ovCellFixed">
-  <div class="modal" style="max-width:380px;">
-    <h2 id="cellFixedTitle">แก้ไขข้อความ</h2>
-    <textarea id="cellFixedInput"></textarea>
-    <label class="row-flex" style="align-items:center;">
-      <input type="checkbox" id="applyAllWeeks" style="width:auto;">
-      <span>ใช้ข้อความนี้กับทุกสัปดาห์ในแถวนี้</span>
-    </label>
+    <div id="cellGroupPanel">
+      <label style="margin-top:0;">เลือกกลุ่มเวร</label>
+      <select id="cellRotateSelect"></select>
+      <label style="margin-top:16px;">หมุนเวียนอัตโนมัติทั้งแถวจากสัปดาห์นี้</label>
+      <div class="row-flex">
+        <select id="autoDirection">
+          <option value="down">1 → 2 → 3 → 4 (วนขึ้น)</option>
+          <option value="up">4 → 3 → 2 → 1 (วนลง)</option>
+        </select>
+        <button class="btn-accent btn-sm" id="applyAutoRotate">ใช้เลย</button>
+      </div>
+    </div>
+
+    <div id="cellTextPanel" style="display:none;">
+      <label style="margin-top:0;">ข้อความที่ต้องการแสดง</label>
+      <textarea id="cellFixedInput" placeholder="พิมพ์ชื่อผู้รับผิดชอบ หรือข้อความ..."></textarea>
+      <label class="row-flex" style="align-items:center;margin-top:10px;">
+        <input type="checkbox" id="applyAllWeeks" style="width:auto;">
+        <span>ใช้ข้อความนี้กับทุกสัปดาห์ในแถวนี้</span>
+      </label>
+    </div>
+
     <div class="modal-actions">
-      <button class="btn-ghost" id="closeCellFixed">ยกเลิก</button>
-      <button class="btn-main" id="saveCellFixed">บันทึก</button>
+      <button class="btn-ghost" id="closeCellEdit">ยกเลิก</button>
+      <button class="btn-main" id="saveCellEdit">บันทึก</button>
     </div>
   </div>
 </div>
@@ -472,6 +571,7 @@
 <script>
 const defaultState = {
   lastGeneratedEnd: null,
+  activeGroupCount: 4,
   banner: "ตารางเวรทำความสะอาดพื้นที่รับผิดชอบ เวลา 06.30 น.",
   weeks: ["1 – 5 มิ.ย. 69","8 – 12 มิ.ย. 69","15 – 19 มิ.ย. 69","22 – 26 มิ.ย. 69","29 มิ.ย. – 3 ก.ค. 69"],
   groups: [
@@ -592,11 +692,130 @@ function toast(msg){
   clearTimeout(toast._tm);
   toast._tm = setTimeout(()=>t.classList.remove("show"), 1800);
 }
-function groupById(id){ return state.groups.find(g=>g.id===id); }
+function groupById(id){ return state.groups.find(g=>Number(g.id)===Number(id)); }
+function getCellMode(area, val){
+  if(val && typeof val === "object"){
+    if(val.type === "text") return "text";
+    if(val.type === "group") return "group";
+  }
+  return area.type === "rotate" ? "group" : "text";
+}
+function getCellGroupId(val){
+  if(val && typeof val === "object" && val.type === "group") return Number(val.groupId);
+  if(typeof val === "number" || (typeof val === "string" && /^\d+$/.test(val.trim()))) return Number(val);
+  return null;
+}
+function getCellText(val){
+  if(val && typeof val === "object" && val.type === "text") return val.text || "";
+  if(typeof val === "string") return val;
+  return "";
+}
+function formatCellValue(area, mode, groupId, text){
+  if(mode === "group"){
+    return area.type === "rotate" ? Number(groupId) : { type: "group", groupId: Number(groupId) };
+  }
+  return area.type === "fixed" ? text : { type: "text", text };
+}
+function getActiveGroupCount(){
+  const total = state.groups.length;
+  if(total === 0) return 0;
+  const raw = Number(state.activeGroupCount);
+  if(!raw || raw < 1) return total;
+  return Math.min(raw, total);
+}
+function getActiveGroups(){
+  return state.groups.slice(0, getActiveGroupCount());
+}
+function getActiveGroupIds(){
+  return getActiveGroups().map(g=>g.id);
+}
+function syncActiveGroupSelector(){
+  const sel = document.getElementById("activeGroupCountSelect");
+  if(!sel) return;
+  const total = state.groups.length;
+  const active = getActiveGroupCount();
+  sel.innerHTML = "";
+  for(let i = 1; i <= total; i++){
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `${i} กลุ่ม` + (i === total ? " (ทั้งหมด)" : "");
+    sel.appendChild(opt);
+  }
+  sel.value = String(active);
+  const titleEl = document.getElementById("groupsTitleText");
+  if(titleEl){
+    titleEl.textContent = active < total
+      ? `กลุ่มรายชื่อปฏิบัติเวร (กำลังรัน ${active} จาก ${total} กลุ่ม)`
+      : `กลุ่มรายชื่อปฏิบัติเวร (${total} กลุ่ม)`;
+  }
+}
+function normalizeAreaCells(forceReorder){
+  const activeIds = getActiveGroupIds();
+  const weekLen = state.weeks.length;
+  let rotateIdx = 0;
+  state.areas.forEach(a=>{
+    if(!Array.isArray(a.cells)){
+      const obj = a.cells || {};
+      const arr = [];
+      for(let i = 0; i < weekLen; i++){
+        arr.push(obj[i] !== undefined ? obj[i] : null);
+      }
+      a.cells = arr;
+    }
+    if(a.type === "rotate"){
+      if(activeIds.length === 0){
+        a.cells = new Array(weekLen).fill(null);
+        return;
+      }
+      const hasMissingOrInvalid = a.cells.length !== weekLen || a.cells.some(c => {
+        if(c && typeof c === "object" && c.type === "text") return false;
+        return !activeIds.includes(Number(getCellGroupId(c)));
+      });
+      if(forceReorder || hasMissingOrInvalid){
+        let startIdx = activeIds.indexOf(Number(getCellGroupId(a.cells[0])));
+        if(startIdx === -1) startIdx = rotateIdx % activeIds.length;
+        const filled = [];
+        for(let i = 0; i < weekLen; i++){
+          const raw = a.cells[i];
+          if(!forceReorder && raw && typeof raw === "object" && raw.type === "text"){
+            filled.push(raw);
+            continue;
+          }
+          const existing = Number(getCellGroupId(raw));
+          if(!forceReorder && activeIds.includes(existing)){
+            filled.push(existing);
+          }else{
+            const idx = (startIdx + i) % activeIds.length;
+            filled.push(activeIds[idx]);
+          }
+        }
+        a.cells = filled;
+      }else{
+        a.cells = a.cells.map(c => (c && typeof c === "object" && c.type === "text") ? c : Number(getCellGroupId(c)));
+      }
+      rotateIdx++;
+    }else{
+      const fallback = a.cells[0] || "";
+      const arr = [];
+      for(let i = 0; i < weekLen; i++){
+        arr.push(a.cells[i] !== undefined && a.cells[i] !== null ? a.cells[i] : fallback);
+      }
+      a.cells = arr;
+    }
+  });
+}
+document.getElementById("activeGroupCountSelect").addEventListener("change", e=>{
+  const count = Number(e.target.value);
+  state.activeGroupCount = count;
+  normalizeAreaCells(true);
+  render();
+  toast(`เรียงลำดับการรันเวร ${count} กลุ่มในตารางแล้ว`);
+});
 
 /* ---------- RENDER ---------- */
 function render(){
   document.getElementById("bannerText").value = state.banner;
+  syncActiveGroupSelector();
 
   const currentIdx = getCurrentWeekIndex();
   const upcomingIdx = getUpcomingWeekIndex(currentIdx);
@@ -639,12 +858,13 @@ function render(){
       td.className = wi === currentIdx ? "data-cell current-week-cell" : (wi === upcomingIdx ? "data-cell upcoming-week-cell" : "data-cell");
       td.dataset.areaIdx = ai;
       td.dataset.weekIdx = wi;
-      if(area.type === "rotate"){
-        const gid = area.cells[wi];
+      const rawVal = area.cells[wi];
+      if(getCellMode(area, rawVal) === "group"){
+        const gid = getCellGroupId(rawVal);
         const g = groupById(gid);
         td.innerHTML = g ? `<strong>${escapeHtml(g.name)}</strong>` : `<span class="empty">ยังไม่กำหนด</span>`;
       }else{
-        const val = area.cells[wi] || "";
+        const val = getCellText(rawVal);
         td.innerHTML = val ? escapeHtml(val).replace(/\n/g,"<br>") : `<span class="empty">คลิกเพื่อกำหนด</span>`;
       }
       tr.appendChild(td);
@@ -654,11 +874,13 @@ function render(){
 
   const grid = document.getElementById("groupsGrid");
   grid.innerHTML = "";
-  state.groups.forEach(g=>{
+  const activeCount = getActiveGroupCount();
+  state.groups.forEach((g, idx)=>{
+    const isActive = idx < activeCount;
     const card = document.createElement("div");
-    card.className = "group-card";
+    card.className = isActive ? "group-card" : "group-card inactive-group";
     card.innerHTML = `
-      <h3>${escapeHtml(g.name)}</h3>
+      <h3>${escapeHtml(g.name)}${isActive ? '' : '<span class="inactive-badge">ไม่ได้รันรอบนี้</span>'}</h3>
       <ul>${g.members.map(m=>`<li>${escapeHtml(m)}</li>`).join("")}</ul>`;
     grid.appendChild(card);
   });
@@ -824,7 +1046,7 @@ function initDefaultStateForCurrentMonth(){
   });
 }
 function nextRotateGroupId(area){
-  const groupIds = state.groups.map(g=>g.id);
+  const groupIds = getActiveGroupIds();
   const n = groupIds.length;
   if(n === 0) return null;
   if(area.cells.length === 0) return groupIds[0];
@@ -865,9 +1087,7 @@ document.getElementById("bodyTbl").addEventListener("click", e=>{
   const cell = e.target.closest("td.data-cell");
   if(cell){
     const ai = Number(cell.dataset.areaIdx), wi = Number(cell.dataset.weekIdx);
-    const area = state.areas[ai];
-    if(area.type === "rotate") openCellRotateModal(ai, wi);
-    else openCellFixedModal(ai, wi);
+    openCellEditModal(ai, wi);
   }
 });
 
@@ -912,7 +1132,7 @@ document.getElementById("btnGenAppend").addEventListener("click", ()=>{
   const months = Number(document.getElementById("autoWeekMonths").value) || 1;
   const generated = generateMonFriWeeks(startVal, months);
   if(generated.length === 0){ toast("ไม่พบสัปดาห์ในช่วงที่เลือก"); return; }
-  const groupIds = state.groups.map(g=>g.id);
+  const groupIds = getActiveGroupIds();
   generated.forEach(w=>{
     state.weeks.push(w.label);
     state.areas.forEach(a=>{
@@ -936,7 +1156,7 @@ document.getElementById("btnGenReplace").addEventListener("click", ()=>{
   if(generated.length === 0){ toast("ไม่พบสัปดาห์ในช่วงที่เลือก"); return; }
   if(!confirm(`แทนที่สัปดาห์ทั้งหมดด้วย ${generated.length} สัปดาห์ใหม่? การกำหนดค่าเดิมในแต่ละช่องจะถูกล้าง`)) return;
   state.weeks = generated.map(w=>w.label);
-  const groupIds = state.groups.map(g=>g.id);
+  const groupIds = getActiveGroupIds();
   state.areas.forEach(a=>{
     if(a.type === "rotate"){
       a.cells = generated.map(w=>{
@@ -1014,6 +1234,7 @@ document.getElementById("saveGroups").addEventListener("click", ()=>{
   document.querySelectorAll('.grpMembers').forEach(ta=>{
     state.groups[Number(ta.dataset.gi)].members = ta.value.split("\n").map(s=>s.trim()).filter(Boolean);
   });
+  normalizeAreaCells(false);
   render();
   ovGroups.classList.remove("open");
   toast("บันทึกกลุ่มเวรแล้ว");
@@ -1068,30 +1289,80 @@ document.getElementById("deleteAreaBtn").addEventListener("click", ()=>{
   }
 });
 
-/* ---------- CELL: ROTATE MODAL ---------- */
-const ovCellRotate = document.getElementById("ovCellRotate");
+/* ---------- UNIFIED CELL EDIT MODAL ---------- */
+const ovCellEdit = document.getElementById("ovCellEdit");
 let cellCtx = {ai:null, wi:null};
-function openCellRotateModal(ai, wi){
+let activeCellMode = "group";
+
+function setCellModalMode(mode){
+  activeCellMode = mode;
+  document.querySelectorAll("#ovCellEdit .cell-mode-btn").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.mode === mode);
+  });
+  document.getElementById("cellGroupPanel").style.display = mode === "group" ? "block" : "none";
+  document.getElementById("cellTextPanel").style.display = mode === "text" ? "block" : "none";
+}
+
+document.querySelectorAll("#ovCellEdit .cell-mode-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=> setCellModalMode(btn.dataset.mode));
+});
+
+function openCellEditModal(ai, wi){
   cellCtx = {ai, wi};
   const area = state.areas[ai];
-  document.getElementById("cellRotateTitle").textContent = `${area.name} — ${state.weeks[wi]}`;
+  const rawVal = area.cells[wi];
+  const mode = getCellMode(area, rawVal);
+
+  document.getElementById("cellEditTitle").textContent = `${area.name} — ${state.weeks[wi]}`;
+
+  const activeGroups = getActiveGroups();
+  const activeIds = activeGroups.map(g=>g.id);
   const sel = document.getElementById("cellRotateSelect");
-  sel.innerHTML = state.groups.map(g=>`<option value="${g.id}">${escapeHtml(g.name)}</option>`).join("");
-  sel.value = area.cells[wi] || (state.groups[0] ? state.groups[0].id : "");
-  ovCellRotate.classList.add("open");
+  const currentGroupId = getCellGroupId(rawVal);
+  const list = [...activeGroups];
+  if(currentGroupId && !activeIds.includes(currentGroupId)){
+    const curG = groupById(currentGroupId);
+    if(curG) list.push(curG);
+  }
+  sel.innerHTML = list.map(g=>`<option value="${g.id}">${escapeHtml(g.name)}</option>`).join("");
+  sel.value = currentGroupId || (activeGroups[0] ? activeGroups[0].id : "");
+
+  const n = activeGroups.length;
+  const dirSel = document.getElementById("autoDirection");
+  if(dirSel && dirSel.options.length >= 2){
+    dirSel.options[0].textContent = `1 → ${n > 1 ? '2 → ... → ' + n : '1'} (วนขึ้น)`;
+    dirSel.options[1].textContent = `${n} → ${n > 1 ? '... → 1' : '1'} (วนลง)`;
+  }
+
+  document.getElementById("cellFixedInput").value = getCellText(rawVal);
+  document.getElementById("applyAllWeeks").checked = false;
+
+  setCellModalMode(mode);
+  ovCellEdit.classList.add("open");
 }
-document.getElementById("closeCellRotate").addEventListener("click", ()=> ovCellRotate.classList.remove("open"));
-document.getElementById("saveCellRotate").addEventListener("click", ()=>{
+
+document.getElementById("closeCellEdit").addEventListener("click", ()=> ovCellEdit.classList.remove("open"));
+document.getElementById("saveCellEdit").addEventListener("click", ()=>{
   const area = state.areas[cellCtx.ai];
-  const val = document.getElementById("cellRotateSelect").value;
-  area.cells[cellCtx.wi] = Number(val);
+  if(activeCellMode === "group"){
+    const gid = Number(document.getElementById("cellRotateSelect").value);
+    area.cells[cellCtx.wi] = formatCellValue(area, "group", gid, "");
+  }else{
+    const text = document.getElementById("cellFixedInput").value;
+    if(document.getElementById("applyAllWeeks").checked){
+      area.cells = area.cells.map(()=> formatCellValue(area, "text", null, text));
+    }else{
+      area.cells[cellCtx.wi] = formatCellValue(area, "text", null, text);
+    }
+  }
   render();
-  ovCellRotate.classList.remove("open");
+  ovCellEdit.classList.remove("open");
 });
+
 document.getElementById("applyAutoRotate").addEventListener("click", ()=>{
   const area = state.areas[cellCtx.ai];
   const dir = document.getElementById("autoDirection").value;
-  const groupIds = state.groups.map(g=>g.id);
+  const groupIds = getActiveGroupIds();
   const n = groupIds.length;
   let startIdx = groupIds.indexOf(Number(document.getElementById("cellRotateSelect").value));
   if(startIdx === -1) startIdx = 0;
@@ -1099,34 +1370,11 @@ document.getElementById("applyAutoRotate").addEventListener("click", ()=>{
     const step = k - cellCtx.wi;
     const offset = dir === "down" ? step : -step;
     let gi = ((startIdx + offset) % n + n) % n;
-    area.cells[k] = groupIds[gi];
+    area.cells[k] = formatCellValue(area, "group", groupIds[gi], "");
   }
   render();
-  ovCellRotate.classList.remove("open");
+  ovCellEdit.classList.remove("open");
   toast("หมุนเวียนกลุ่มอัตโนมัติแล้ว");
-});
-
-/* ---------- CELL: FIXED TEXT MODAL ---------- */
-const ovCellFixed = document.getElementById("ovCellFixed");
-function openCellFixedModal(ai, wi){
-  cellCtx = {ai, wi};
-  const area = state.areas[ai];
-  document.getElementById("cellFixedTitle").textContent = `${area.name} — ${state.weeks[wi]}`;
-  document.getElementById("cellFixedInput").value = area.cells[wi] || "";
-  document.getElementById("applyAllWeeks").checked = false;
-  ovCellFixed.classList.add("open");
-}
-document.getElementById("closeCellFixed").addEventListener("click", ()=> ovCellFixed.classList.remove("open"));
-document.getElementById("saveCellFixed").addEventListener("click", ()=>{
-  const area = state.areas[cellCtx.ai];
-  const val = document.getElementById("cellFixedInput").value;
-  if(document.getElementById("applyAllWeeks").checked){
-    area.cells = area.cells.map(()=> val);
-  }else{
-    area.cells[cellCtx.wi] = val;
-  }
-  render();
-  ovCellFixed.classList.remove("open");
 });
 
 function loadHtml2Canvas(){
@@ -1283,8 +1531,9 @@ async function bootstrap(){
   }else if(saved){
     state = JSON.parse(JSON.stringify(defaultState));
     if(saved.banner) state.banner = saved.banner;
+    if(saved.activeGroupCount) state.activeGroupCount = saved.activeGroupCount;
     if(Array.isArray(saved.groups) && saved.groups.length) state.groups = saved.groups;
-    const groupIds = state.groups.map(g=>g.id);
+    const groupIds = getActiveGroupIds();
 
     if(Array.isArray(saved.areas) && saved.areas.length){
       const savedAreaMap = {};
@@ -1313,6 +1562,7 @@ async function bootstrap(){
 
   nextAreaId = Math.max(...state.areas.map(a=>a.id), 0) + 1;
   nextGroupId = Math.max(...state.groups.map(g=>g.id), 0) + 1;
+  normalizeAreaCells(false);
   render();
   if(!CAPTURE_MODE){
     saveState();

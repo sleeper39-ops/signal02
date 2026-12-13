@@ -96,24 +96,45 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
-    <nav class="portal-nav text-white sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3 sm:gap-4">
-                <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
-                    <i class="ph-bold ph-arrow-left text-blue-400"></i>
-                    <span class="hidden sm:inline">หน้าหลัก</span>
-                </a>
-                <div>
-                    <h1 class="font-bold text-base sm:text-lg leading-none text-white tracking-tight">ระบบบันทึกเสียงการประชุม</h1>
-                    <span class="text-[10px] text-slate-400 font-medium tracking-widest uppercase">Meeting Recording System</span>
+    <header class="portal-hero">
+        <div class="portal-hero-inner">
+            <div class="portal-hero-meta">
+                <div class="portal-hero-meta-left">
+                    <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
+                        <i class="ph-bold ph-arrow-left text-blue-400"></i>
+                        <span>หน้าหลัก</span>
+                    </a>
+                    <div class="portal-org-pill">
+                        <span class="portal-org-dot"></span>
+                        <span>ฝ่ายสื่อสาร บก.ควบคุม 2</span>
+                    </div>
+                </div>
+                <div class="portal-hero-meta-right">
+                    <span class="portal-date-text hidden sm:inline-flex">
+                        <i class="ph ph-calendar-blank text-blue-400"></i>
+                        <span data-portal-date></span>
+                    </span>
                 </div>
             </div>
-            <div id="recordingStatusGlobal" class="hidden items-center gap-3 bg-red-500/10 px-4 py-2 rounded-xl border border-red-500/20">
-                <div class="recording-pulse"></div>
-                <span class="text-xs font-bold text-red-400 uppercase tracking-tighter">Recording...</span>
+            <div class="portal-hero-main">
+                <div class="portal-hero-title-wrap">
+                    <div class="portal-hero-icon" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);box-shadow:0 10px 20px -5px rgba(14,165,233,0.35);">
+                        <i class="ph-bold ph-microphone-stage"></i>
+                    </div>
+                    <div>
+                        <h1 class="portal-hero-title">ระบบบันทึกเสียงการประชุม</h1>
+                        <p class="portal-hero-subtitle">บันทึกเสียงสด จัดเก็บไฟล์ และสรุปวาระการประชุมในรูปแบบดิจิทัล</p>
+                    </div>
+                </div>
+                <div class="portal-hero-actions">
+                    <div id="recordingStatusGlobal" class="hidden items-center gap-3 bg-red-500/15 px-4 py-2 rounded-xl border border-red-400/30">
+                        <div class="recording-pulse"></div>
+                        <span class="text-xs font-bold text-red-300 uppercase tracking-tighter">Recording...</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </nav>
+    </header>
 
     <main class="max-w-6xl mx-auto px-6 py-8 w-full flex-grow space-y-8">
         
@@ -744,5 +765,6 @@
 
         loadMeetings();
     </script>
+    <script src="portal-theme.js"></script>
 </body>
 </html>

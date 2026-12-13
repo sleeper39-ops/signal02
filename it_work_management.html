@@ -26,26 +26,45 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
-    <nav class="portal-nav text-white sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3 sm:gap-4">
-                <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
-                    <i class="ph-bold ph-arrow-left text-orange-400"></i>
-                    <span class="hidden sm:inline">หน้าหลัก</span>
-                </a>
-                <div>
-                    <h1 class="font-bold text-base sm:text-lg leading-none text-white tracking-tight">ระบบแจ้งซ่อม</h1>
-                    <span class="text-[10px] text-slate-400 font-medium tracking-widest uppercase">Repair Request System</span>
+    <header class="portal-hero">
+        <div class="portal-hero-inner">
+            <div class="portal-hero-meta">
+                <div class="portal-hero-meta-left">
+                    <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
+                        <i class="ph-bold ph-arrow-left text-orange-400"></i>
+                        <span>หน้าหลัก</span>
+                    </a>
+                    <div class="portal-org-pill">
+                        <span class="portal-org-dot"></span>
+                        <span>ฝ่ายสื่อสาร บก.ควบคุม 2</span>
+                    </div>
+                </div>
+                <div class="portal-hero-meta-right">
+                    <span class="portal-date-text hidden sm:inline-flex">
+                        <i class="ph ph-calendar-blank text-blue-400"></i>
+                        <span data-portal-date></span>
+                    </span>
                 </div>
             </div>
-            <div class="flex items-center gap-3">
-                <span id="userDisplay" class="text-sm text-slate-300"></span>
-                <button onclick="openRequestModal()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl flex items-center gap-2 text-sm transition-all shadow-lg shadow-orange-500/20">
-                    <i class="ph-bold ph-wrench"></i> แจ้งซ่อม
-                </button>
+            <div class="portal-hero-main">
+                <div class="portal-hero-title-wrap">
+                    <div class="portal-hero-icon" style="background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 10px 20px -5px rgba(249,115,22,0.35);">
+                        <i class="ph-bold ph-wrench"></i>
+                    </div>
+                    <div>
+                        <h1 class="portal-hero-title">ระบบแจ้งซ่อม</h1>
+                        <p class="portal-hero-subtitle">แจ้งซ่อมและติดตามสถานะการซ่อมอุปกรณ์ด้านเทคโนโลยีสารสนเทศ</p>
+                    </div>
+                </div>
+                <div class="portal-hero-actions">
+                    <span id="userDisplay" class="text-sm text-slate-300"></span>
+                    <button onclick="openRequestModal()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl flex items-center gap-2 text-sm transition-all shadow-lg shadow-orange-500/20">
+                        <i class="ph-bold ph-wrench"></i> แจ้งซ่อม
+                    </button>
+                </div>
             </div>
         </div>
-    </nav>
+    </header>
 
     <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 w-full flex-grow">
         <!-- Role Tabs -->
@@ -693,5 +712,6 @@ ${priorityText[request.priority]}
         };
     </script>
     
+    <script src="portal-theme.js"></script>
 </body>
 </html>

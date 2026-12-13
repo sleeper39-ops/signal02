@@ -230,19 +230,38 @@ function renderShell(){
   const app = document.getElementById("app");
   app.innerHTML = `
     <div style="min-height:100vh;">
-      <header class="portal-nav" style="padding:18px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;position:sticky;top:0;z-index:50;">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
-            ${icon('home',18)}
-            <span>หน้าหลัก</span>
-          </a>
-          <div style="width:40px;height:40px;border-radius:10px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#6ee7b7;">${icon('package',22)}</div>
-          <div>
-            <h1 style="margin:0;font-size:19px;font-weight:700;color:#fff;letter-spacing:.2px;">ระบบบริหารทรัพย์สินไอที</h1>
-            <p style="margin:0;font-size:12.5px;color:#94a3b8;">ติดตามผู้ถือครอง ฝ่าย/ชป. และประวัติการโอนย้ายอุปกรณ์</p>
+      <header class="portal-hero">
+        <div class="portal-hero-inner">
+          <div class="portal-hero-meta">
+            <div class="portal-hero-meta-left">
+              <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
+                ${icon('home',16)}
+                <span>หน้าหลัก</span>
+              </a>
+              <div class="portal-org-pill">
+                <span class="portal-org-dot"></span>
+                <span>ฝ่ายสื่อสาร บก.ควบคุม 2</span>
+              </div>
+            </div>
+            <div class="portal-hero-meta-right">
+              <span class="portal-date-text">${new Date().toLocaleDateString('th-TH', {weekday:'long', day:'numeric', month:'long', year:'numeric'})}</span>
+            </div>
+          </div>
+          <div class="portal-hero-main">
+            <div class="portal-hero-title-wrap">
+              <div class="portal-hero-icon" style="background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 10px 20px -5px rgba(16,185,129,0.35);">
+                ${icon('package',24)}
+              </div>
+              <div>
+                <h1 class="portal-hero-title">ระบบบริหารทรัพย์สินไอที</h1>
+                <p class="portal-hero-subtitle">ติดตามผู้ถือครอง ฝ่าย/ชป. และประวัติการโอนย้ายอุปกรณ์</p>
+              </div>
+            </div>
+            <div class="portal-hero-actions">
+              <button id="btn-add" class="btn-primary">${icon('plus',17)} เพิ่มทรัพย์สิน</button>
+            </div>
           </div>
         </div>
-        <button id="btn-add" class="btn-primary">${icon('plus',17)} เพิ่มทรัพย์สิน</button>
       </header>
       <main style="max-width:1180px;margin:0 auto;padding:24px 20px 60px;">
         <div id="loading-section"></div>

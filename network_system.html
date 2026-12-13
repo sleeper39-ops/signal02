@@ -33,24 +33,45 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
-    <nav class="portal-nav text-white sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3 sm:gap-4">
-                <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
-                    <i class="ph-bold ph-arrow-left text-blue-400"></i>
-                    <span class="hidden sm:inline">หน้าหลัก</span>
-                </a>
-                <div>
-                    <h1 class="font-bold text-base sm:text-lg leading-none text-white tracking-tight">ระบบจัดการเครือข่าย (NMS)</h1>
-                    <span class="text-[10px] text-slate-400 font-medium tracking-widest uppercase">Network Management System</span>
+    <header class="portal-hero">
+        <div class="portal-hero-inner">
+            <div class="portal-hero-meta">
+                <div class="portal-hero-meta-left">
+                    <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
+                        <i class="ph-bold ph-arrow-left text-blue-400"></i>
+                        <span>หน้าหลัก</span>
+                    </a>
+                    <div class="portal-org-pill">
+                        <span class="portal-org-dot"></span>
+                        <span>ฝ่ายสื่อสาร บก.ควบคุม 2</span>
+                    </div>
+                </div>
+                <div class="portal-hero-meta-right">
+                    <span class="portal-date-text hidden sm:inline-flex">
+                        <i class="ph ph-calendar-blank text-blue-400"></i>
+                        <span data-portal-date></span>
+                    </span>
                 </div>
             </div>
-            <div class="hidden md:flex gap-6 text-sm">
-                <div class="flex items-center gap-2"><div class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></div> ใช้งาน IP: <span id="usedCount" class="font-bold text-emerald-400">0</span></div>
-                <div class="flex items-center gap-2 border-l border-slate-700 pl-6"><div class="w-2.5 h-2.5 bg-slate-500 rounded-full"></div> ว่าง: <span id="unusedCount" class="font-bold text-slate-400">0</span></div>
+            <div class="portal-hero-main">
+                <div class="portal-hero-title-wrap">
+                    <div class="portal-hero-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5);box-shadow:0 10px 20px -5px rgba(99,102,241,0.35);">
+                        <i class="ph-bold ph-network"></i>
+                    </div>
+                    <div>
+                        <h1 class="portal-hero-title">ระบบจัดการเครือข่าย (NMS)</h1>
+                        <p class="portal-hero-subtitle">จัดการฐานข้อมูลอุปกรณ์ แผนผัง IP และตรวจสอบสถานะอุปกรณ์ภายในเครือข่าย</p>
+                    </div>
+                </div>
+                <div class="portal-hero-actions">
+                    <div class="hidden md:flex gap-6 text-sm bg-white/10 border border-white/10 px-4 py-2 rounded-xl">
+                        <div class="flex items-center gap-2"><div class="w-2.5 h-2.5 bg-emerald-400 rounded-full"></div> ใช้งาน IP: <span id="usedCount" class="font-bold text-emerald-300">0</span></div>
+                        <div class="flex items-center gap-2 border-l border-white/15 pl-6"><div class="w-2.5 h-2.5 bg-slate-400 rounded-full"></div> ว่าง: <span id="unusedCount" class="font-bold text-slate-300">0</span></div>
+                    </div>
+                </div>
             </div>
         </div>
-    </nav>
+    </header>
 
     <main class="max-w-7xl mx-auto px-6 py-8 w-full flex-grow">
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
@@ -552,5 +573,6 @@
 
         window.onload = () => { loadData(); };
     </script>
+    <script src="portal-theme.js"></script>
 </body>
 </html>

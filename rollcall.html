@@ -439,21 +439,39 @@ footer{text-align:center; padding:30px 0 10px; color:var(--txt-faint); font-size
 </head>
 <body>
 
-<div class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <div class="brand-mark">บก2</div>
-      <div class="brand-text">
-        <h1>เช็คยอดกำลังพล</h1>
-        <p>บก.ควบคุม 2</p>
+<header class="portal-hero">
+  <div class="portal-hero-inner" style="max-width:880px;">
+    <div class="portal-hero-meta">
+      <div class="portal-hero-meta-left">
+        <a href="index.html" class="portal-back-btn" title="กลับหน้าหลัก">
+          <span>←</span>
+          <span>หน้าหลัก</span>
+        </a>
+        <div class="portal-org-pill">
+          <span class="portal-org-dot"></span>
+          <span>ฝ่ายสื่อสาร บก.ควบคุม 2</span>
+        </div>
+      </div>
+      <div class="portal-hero-meta-right">
+        <div class="date-chip mono" id="dateChip">27 มิ.ย. 69</div>
       </div>
     </div>
-    <div class="topbar-right">
-      <div class="date-chip mono" id="dateChip">27 มิ.ย. 69</div>
-      <button class="admin-toggle" id="adminToggle">โหมดแอดมิน</button>
+    <div class="portal-hero-main">
+      <div class="portal-hero-title-wrap">
+        <div class="portal-hero-icon" style="background:var(--sage);box-shadow:0 10px 20px -5px rgba(79,139,91,0.35);font-weight:800;font-size:16px;">
+          บก2
+        </div>
+        <div>
+          <h1 class="portal-hero-title">เช็คยอดกำลังพล</h1>
+          <p class="portal-hero-subtitle">ระบบเช็คยอดกำลังพลประจำวัน รวมแถว/ปฏิบัติงาน บก.ควบคุม 2</p>
+        </div>
+      </div>
+      <div class="portal-hero-actions">
+        <button class="admin-toggle" id="adminToggle">โหมดแอดมิน</button>
+      </div>
     </div>
   </div>
-</div>
+</header>
 
 <div class="wrap">
 

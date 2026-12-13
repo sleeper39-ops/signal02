@@ -1,0 +1,237 @@
+/* Shared Portal Theme — matches index.html design system */
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --portal-bg: #f4f7fb;
+    --portal-surface: #ffffff;
+    --portal-ink: #0f172a;
+    --portal-muted: #64748b;
+    --portal-border: rgba(226, 232, 240, 0.9);
+    --portal-nav: #0f172a;
+}
+
+html,
+body,
+input,
+select,
+textarea,
+button {
+    font-family: 'Sarabun', sans-serif !important;
+}
+
+body {
+    background-color: var(--portal-bg) !important;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.06) 0px, transparent 50%) !important;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Unified Top Navigation Bar */
+.portal-nav {
+    background-color: #0f172a !important;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px) !important;
+    background-size: 32px 32px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.35) !important;
+}
+
+.portal-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.portal-back-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Unified Hero Header (matches index.html) */
+.portal-hero {
+    position: relative;
+    background-color: #0f172a;
+    color: #ffffff;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.35);
+}
+
+.portal-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+}
+
+.portal-hero::after {
+    content: "";
+    position: absolute;
+    top: -6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42rem;
+    height: 16rem;
+    background: rgba(59, 130, 246, 0.2);
+    border-radius: 9999px;
+    filter: blur(48px);
+    pointer-events: none;
+}
+
+.portal-hero-inner {
+    position: relative;
+    z-index: 10;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 2rem;
+}
+
+.portal-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.portal-hero-meta-left,
+.portal-hero-meta-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.portal-org-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+.portal-org-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: #34d399;
+    animation: portalPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    flex-shrink: 0;
+}
+
+@keyframes portalPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+.portal-date-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+}
+
+.portal-hero-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.portal-hero-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.portal-hero-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #3b82f6, #4f46e5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.35);
+    color: #ffffff;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.portal-hero-title {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.portal-hero-subtitle {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.portal-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+@media print {
+    .portal-hero { display: none !important; }
+}
+
+/* Unified Card / Surface Polish */
+.portal-surface,
+.glass-card {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: var(--portal-border) !important;
+    box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Softer, modern border-radius override for overly large 2.5rem containers */
+.rounded-\[2\.5rem\] {
+    border-radius: 1.25rem !important;
+}
+
+.rounded-\[2rem\] {
+    border-radius: 1.25rem !important;
+}
+
+/* Unified Form Focus */
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}

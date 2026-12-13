@@ -1,0 +1,394 @@
+/* room_style.css - New Modern Enterprise Theme */
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --secondary: #1e293b;
+    --accent: #0ea5e9;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --bg-main: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+.max-w-screen-2xl {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* จัดกึ่งกลางแนวตั้ง */
+    align-items: center;     /* จัดกึ่งกลางแนวนอน */
+    padding: 1.5rem 0 2rem 0; 
+    gap: 3rem;               
+}
+
+/* Header & Dashboard */
+header {
+    background: var(--secondary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 0.65rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-value {
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: white;
+}
+
+/* Floor Sections */
+.floor-section {
+    background: var(--bg-card);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    margin: 0 auto;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: table;
+}
+
+.floor-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.floor-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--secondary);
+    margin: 0;
+}
+
+.floor-plan-container {
+    display: flex;
+    justify-content: center;
+}
+
+.room-grid-wrapper {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 0.5rem;
+    background: #f8fafc;
+    border-radius: 0.5rem;
+    border: 1px dashed var(--border);
+}
+
+/* Room Components */
+.room-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.room-row {
+    display: flex;
+    gap: 2px;
+}
+
+.room-card {
+    width: 100px;
+    height: 70px;
+    background: white;
+    border: 2px solid rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.h-stack-2 { height: 100px; }
+.h-stack-3 { height: 70px; }
+.h-unit-top { height: 100px; }
+
+.room-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.room-id {
+    font-size: 14px;
+    font-weight: 700;
+    color: #000000;
+    text-align: center;
+}
+
+.room-status, .guests-count {
+    font-size: 13px;
+    text-align: center;
+    color: #475569;
+    font-weight: 700;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Room Variants */
+.room-card.occupied {
+    border-color: rgba(0, 0, 0, 0.7);
+}
+
+.room-card.bg-pink { background-color: #fdf2f8; }
+.room-card.bg-emerald { background-color: #ecfdf5; }
+.room-card.bg-yellow { background-color: #fffbeb; }
+
+/* Functional Areas */
+.bathroom-unit {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.bathroom-row-with-paths {
+    display: flex;
+    gap: 3px;
+    height: 110px;
+}
+
+.f3-bathroom {
+    height: 140px;
+}
+
+.path-box {
+    width: 24px;
+    background: white;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bathroom-box-inner {
+    flex: 1;
+    background: #e0f2fe;
+    border: 1.5px solid #bae6fd;
+    color: #0369a1;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* Custom Tooltip */
+.custom-tooltip {
+    position: fixed;
+    background: rgba(15, 23, 42, 0.95);
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    z-index: 9999;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.1s;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+}
+
+.custom-tooltip.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.tooltip-title {
+    font-weight: 800;
+    color: #60a5fa;
+    margin-bottom: 0.25rem;
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.25rem;
+}
+
+.tooltip-content {
+    line-height: 1.4;
+    font-style: normal !important;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-window {
+    background: white;
+    width: 95%;
+    max-width: 600px;
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modal-head {
+    background: var(--secondary);
+    padding: 1.5rem 2rem;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-body {
+    padding: 2rem;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.form-section {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+}
+
+.input-style {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #cbd5e1;
+    font-size: 0.875rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary { background: var(--success); color: white; }
+
+.color-picker-container {
+    display: flex;
+    gap: 8px;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid #e2e8f0;
+}
+
+.color-swatch.active {
+    border-color: var(--primary);
+}
+
+.guest-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.admin-draggable {
+    cursor: grab !important;
+}
+.admin-draggable:active {
+    cursor: grabbing !important;
+}
+
+.admin-resizable {
+    resize: both !important;
+    overflow: hidden !important;
+}
+
+.room-card {
+    min-width: 50px;
+    min-height: 40px;
+}
+
+.bathroom-box-inner {
+    min-width: 30px;
+    min-height: 30px;
+}

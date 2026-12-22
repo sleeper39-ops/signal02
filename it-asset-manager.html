@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Shared Portal Theme โ€” matches index.html design system */
+/* Shared Portal Theme — matches index.html design system */
 @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap');
 
 :root {
@@ -223,26 +223,50 @@ body {
 /* Unified Card / Surface Polish */
 .portal-surface,
 .glass-card {
-    background: rgba(255, 255, 255, 0.96) !important;
+    background: rgba(255, 255, 255, 0.97) !important;
     border-color: var(--portal-border) !important;
     box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
 }
 
-/* Softer, modern border-radius override for overly large 2.5rem containers */
-.rounded-\[2\.5rem\] {
-    border-radius: 1.25rem !important;
-}
-
-.rounded-\[2rem\] {
-    border-radius: 1.25rem !important;
-}
-
-/* Unified Form Focus */
+/* Unified Form Inputs */
 input:not([type="checkbox"]):not([type="radio"]):focus,
 select:focus,
 textarea:focus {
     outline: none;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12) !important;
+}
+
+/* Unified Buttons */
+button {
+    transition: transform 0.15s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+button:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+button:not(:disabled):active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }
 </style>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -414,6 +438,10 @@ function getUnitSortKey(itemOrStr){
 }
 
 function compareAssets(a, b){
+  const timeA = a.createdAt ? Date.parse(a.createdAt) || 0 : 0;
+  const timeB = b.createdAt ? Date.parse(b.createdAt) || 0 : 0;
+  if(timeB !== timeA) return timeB - timeA;
+
   const keyA = getUnitSortKey(a);
   const keyB = getUnitSortKey(b);
 
@@ -444,10 +472,27 @@ function departments(){
   });
 }
 
+const STAFF_DEPTS = ["ฝยก.ฯ", "ฝขว.ฯ", "ฝสส.ฯ", "ปจว.ฯ", "ฝกร.ฯ", "ฝยส.ฯ", "ศสน.ฯ", "ชกส.ฯ", "นปพ.ฯ"];
+function isStaffDepartment(dept){
+  const d = (dept || "").trim();
+  if(!d) return false;
+  if(d.includes("ฝ่าย")) return true;
+  return STAFF_DEPTS.some(s => {
+    const base = s.replace(/[.\sฯ]+/g, "");
+    return d.replace(/[.\sฯ]+/g, "").includes(base);
+  });
+}
+
 function filteredAssets(){
   const q = state.search.trim().toLowerCase();
   return state.assets.filter(a=>{
-    if(state.deptFilter && a.department!==state.deptFilter) return false;
+    if(state.deptFilter === "__GROUP_DEPT__"){
+      if(!isStaffDepartment(a.department)) return false;
+    }else if(state.deptFilter === "__GROUP_CHOPO__"){
+      if(!/ชป\.?/.test(a.department || "")) return false;
+    }else if(state.deptFilter && a.department!==state.deptFilter){
+      return false;
+    }
     if(state.statusFilter && a.status!==state.statusFilter) return false;
     if(state.categoryFilter && a.category!==state.categoryFilter) return false;
     if(!q) return true;
@@ -550,26 +595,6 @@ function renderSummary(){
     </div>`;
   });
   html += `</div>`;
-
-  const map = {};
-  state.assets.forEach(a=>{ const key=a.department||"ไม่ระบุ"; map[key]=(map[key]||0)+1; });
-  const breakdown = Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  if(breakdown.length){
-    html += `<div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:20px;">
-      <p style="margin:0 0 12px;font-size:13px;font-weight:600;color:var(--muted);">สัดส่วนทรัพย์สินตามฝ่าย / ชป.</p>
-      <div style="display:flex;flex-direction:column;gap:8px;">`;
-    breakdown.forEach(([dept,count])=>{
-      const pct = state.assets.length ? (count/state.assets.length)*100 : 0;
-      html += `<div style="display:flex;align-items:center;gap:10px;">
-        <span style="font-size:13px;width:160px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(dept)}</span>
-        <div style="flex:1;background:#EEF0F3;border-radius:4px;height:8px;overflow:hidden;">
-          <div style="width:${pct}%;background:var(--accent);height:100%;border-radius:4px;"></div>
-        </div>
-        <span style="font-size:12.5px;color:var(--muted);width:26px;text-align:right;">${count}</span>
-      </div>`;
-    });
-    html += `</div></div>`;
-  }
   el.innerHTML = html;
 }
 
@@ -586,7 +611,9 @@ function renderToolbar(){
     </div>
     <div style="position:relative;">
       <select id="dept-filter" class="field-input" style="width:auto;min-width:140px;padding-right:28px;appearance:none;cursor:pointer;">
-        <option value="">ทุกฝ่าย/ชป.</option>
+        <option value="">ทั้งหมด</option>
+        <option value="__GROUP_DEPT__" ${state.deptFilter==='__GROUP_DEPT__'?'selected':''}>ฝ่ายอำนวยการ</option>
+        <option value="__GROUP_CHOPO__" ${state.deptFilter==='__GROUP_CHOPO__'?'selected':''}>ชป.</option>
         ${depts.map(d=>`<option value="${esc(d)}" ${state.deptFilter===d?'selected':''}>${esc(d)}</option>`).join("")}
       </select>
       <span style="position:absolute;right:9px;top:12px;color:#9AA1AC;pointer-events:none;">${icon('chevron',13)}</span>
@@ -626,16 +653,16 @@ function renderTable(){
   if(state.loading){ el.innerHTML=""; return; }
   const list = filteredAssets();
   let html = `<div style="overflow-x:auto;"><table style="min-width:900px;"><thead><tr>
-    <th>รหัสทรัพย์สิน</th><th>รายการ</th><th>ผู้ถือครอง</th><th>ฝ่าย / ชป.</th><th>วันที่ได้รับ</th><th>สถานะ</th><th></th>
+    <th>รหัสทรัพย์สิน</th><th>ผู้ถือครอง</th><th>ฝ่าย / ชป.</th><th>รายการ</th><th>วันที่ได้รับ</th><th>สถานะ</th><th></th>
   </tr></thead><tbody>`;
   list.forEach(a=>{
     const st = statusMeta(a.status);
     const r = RAMP[st.ramp];
     html += `<tr data-id="${a.id}" class="row-open">
       <td><span class="asset-tag mono"><span style="width:5px;height:5px;border-radius:50%;background:var(--accent);"></span>${esc(a.code)}</span></td>
-      <td><div style="font-weight:500;">${esc(a.name)}</div><div style="font-size:12px;color:var(--hint);">${esc(a.category)}</div></td>
       <td>${esc(a.holder)}</td>
       <td>${esc(a.department)}</td>
+      <td><div style="font-weight:500;">${esc(a.name)}</div><div style="font-size:12px;color:var(--hint);">${esc(a.category)}</div></td>
       <td style="white-space:nowrap;color:#475569;">${thaiDate(a.acquiredDate)}</td>
       <td><span class="status-pill" style="background:${r.bg};color:${r.fg};"><span style="width:6px;height:6px;border-radius:50%;background:${r.dot};"></span>${esc(st.label)}</span></td>
       <td>
@@ -769,7 +796,7 @@ function renderModal(){
           history: [{date: vals.acquiredDate, holder: vals.holder, department: vals.department, note: "รับเข้าครั้งแรก"}],
           createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
         };
-        state.assets = [...state.assets, record];
+        state.assets = [record, ...state.assets];
         toast(`เพิ่มทรัพย์สิน ${record.code} แล้ว`);
       }
       await persist();

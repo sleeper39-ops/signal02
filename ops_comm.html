@@ -12,7 +12,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
     
     <style>
-/* Shared Portal Theme โ€” matches index.html design system */
+/* Shared Portal Theme — matches index.html design system */
 @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap');
 
 :root {
@@ -227,27 +227,108 @@ body {
 
 /* Unified Card / Surface Polish */
 .portal-surface,
-.glass-card {
-    background: rgba(255, 255, 255, 0.96) !important;
+.glass-card,
+main .bg-white.border {
+    background: rgba(255, 255, 255, 0.97) !important;
     border-color: var(--portal-border) !important;
     box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
 }
 
-/* Softer, modern border-radius override for overly large 2.5rem containers */
-.rounded-\[2\.5rem\] {
-    border-radius: 1.25rem !important;
-}
-
+.rounded-\[2\.5rem\],
 .rounded-\[2rem\] {
     border-radius: 1.25rem !important;
 }
 
-/* Unified Form Focus */
+.rounded-\[1\.5rem\] {
+    border-radius: 1rem !important;
+}
+
+/* Unified Table Styling */
+main table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+main table thead tr {
+    background-color: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+main table thead th {
+    color: #475569 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+    padding-top: 0.9rem !important;
+    padding-bottom: 0.9rem !important;
+}
+
+main table tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.15s ease;
+}
+
+main table tbody tr:hover {
+    background-color: #f8fafc !important;
+}
+
+/* Unified Form Inputs */
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+main textarea,
+.fixed input:not([type="checkbox"]):not([type="radio"]),
+.fixed select,
+.fixed textarea {
+    border-radius: 0.75rem !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
 input:not([type="checkbox"]):not([type="radio"]):focus,
 select:focus,
 textarea:focus {
     outline: none;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    border-color: #3b82f6 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12) !important;
+}
+
+/* Unified Buttons */
+button {
+    transition: transform 0.15s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+button:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+button:not(:disabled):active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Unified Modal Backdrop & Box */
+.fixed.inset-0 > div.bg-white {
+    border-radius: 1.25rem !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }
 </style>
     <style>
@@ -258,6 +339,7 @@ textarea:focus {
         .org-line-h { height: 2px; background-color: #ffffff; }
         .card-shadow { box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1); }
         .section-header { background: #2c4a7c; color: white; }
+        body:not(.is-admin) .admin-only { display: none !important; }
     </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
@@ -294,9 +376,17 @@ textarea:focus {
                     </div>
                 </div>
                 <div class="portal-hero-actions">
-                    <button onclick="seedInitialData()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl flex items-center gap-2 text-sm transition-all shadow-lg shadow-amber-500/20">
-                        <i class="ph-bold ph-magic-wand"></i> โหลดข้อมูลเริ่มต้น
+                    <button id="btnAdminLogin" type="button" onclick="openAdminLoginModal()" class="bg-white/10 hover:bg-white/20 text-white font-bold px-4 py-2 rounded-xl flex items-center gap-2 text-sm transition-all border border-white/15">
+                        <i class="ph-bold ph-lock-key"></i> เข้าสู่ระบบแอดมิน
                     </button>
+                    <div id="adminActiveBar" class="admin-only flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-bold">
+                            <i class="ph-bold ph-shield-check"></i> โหมดแอดมิน
+                        </span>
+                        <button type="button" onclick="adminLogout()" class="bg-red-500/20 hover:bg-red-500/35 text-red-100 font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 text-sm transition-all border border-red-400/30">
+                            <i class="ph-bold ph-sign-out"></i> ออกจากระบบ
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -314,7 +404,7 @@ textarea:focus {
                 <!-- Logo -->
                 <div class="group/logo relative w-48 h-48 mb-10 rounded-full bg-white shadow-2xl p-1 border-4 border-blue-600 flex items-center justify-center overflow-hidden">
                     <img id="headerLogo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_uN8B7wW5mN3z6_PjH3f6N_6_z_z_z_z_z_z&s" alt="Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/200x200?text=LOGO'">
-                    <button onclick="document.getElementById('logoInput').click()" class="absolute inset-0 bg-black/40 text-white opacity-0 group-hover/logo:opacity-100 transition-opacity flex flex-col items-center justify-center text-xs font-bold gap-2">
+                    <button onclick="document.getElementById('logoInput').click()" class="admin-only absolute inset-0 bg-black/40 text-white opacity-0 group-hover/logo:opacity-100 transition-opacity flex flex-col items-center justify-center text-xs font-bold gap-2">
                         <i class="ph-bold ph-camera text-2xl"></i>
                         เปลี่ยนโลโก้
                     </button>
@@ -338,70 +428,31 @@ textarea:focus {
             </div>
             
             <div class="max-w-6xl mx-auto relative z-10">
-                <div class="text-center mb-16">
+                <div class="text-center mb-12">
                     <h2 class="text-4xl font-black mb-4 tracking-tight">โครงสร้างการจัดกำลัง</h2>
-                    <div class="flex items-center justify-center gap-3 group/subtitle">
+                    <div class="flex flex-wrap items-center justify-center gap-3 group/subtitle">
                         <p id="orgSubtitle" class="text-xl font-bold opacity-90">ฝสส.บก.ควบคุม 2</p>
+                        <button type="button" onclick="openEditorModal('subtitle')" class="admin-only inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 text-xs font-semibold transition-colors" title="แก้ไขชื่อหน่วย">
+                            <i class="ph-bold ph-pencil-simple"></i>
+                        </button>
+                        <span id="orgCountBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-blue-100">0 นาย</span>
+                    </div>
+                    <div class="admin-only mt-5 flex justify-center">
+                        <button type="button" onclick="openAddMemberModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm font-bold transition-all shadow-lg">
+                            <i class="ph-bold ph-user-plus"></i> เพิ่มกำลังพล
+                        </button>
                     </div>
                 </div>
 
                 <div class="flex flex-col items-center">
                     <!-- Connector Line from Title -->
-                    <div class="hidden md:block org-line h-12 mb-0"></div>
+                    <div id="orgConnectorTop" class="hidden md:block org-line h-10 mb-0"></div>
                     
                     <!-- Horizontal Line -->
-                    <div class="hidden md:block org-line-h w-[50%]"></div>
+                    <div id="orgConnectorH" class="hidden md:block org-line-h w-[65%]"></div>
 
-                    <div class="flex flex-col md:flex-row justify-between w-full max-w-4xl mt-0 gap-12 md:gap-0">
-                        <!-- Member 1 -->
-                        <div class="flex flex-col items-center w-full md:w-1/2 relative">
-                            <div class="org-line h-8 md:h-12"></div>
-                            <div id="member-0" class="group relative bg-white p-2 rounded-[2rem] shadow-2xl transition-all hover:scale-105">
-                                <div class="w-40 h-52 md:w-48 md:h-60 rounded-[1.8rem] overflow-hidden bg-slate-100 relative">
-                                    <img src="" alt="Photo" class="w-full h-full object-cover hidden">
-                                    <div class="placeholder-icon w-full h-full flex items-center justify-center text-slate-300 bg-slate-50">
-                                        <i class="ph ph-user text-5xl md:text-6xl"></i>
-                                    </div>
-                                    <button onclick="document.getElementById('memberInput-0').click()" class="absolute inset-0 bg-black/40 text-white opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-xs font-bold gap-2">
-                                        <i class="ph-bold ph-camera text-2xl"></i>
-                                        เปลี่ยนรูป
-                                    </button>
-                                    <input type="file" id="memberInput-0" class="hidden" accept="image/*" onchange="uploadMemberPhoto(this, 0)">
-                                </div>
-                            </div>
-                            <div class="text-center mt-6 group/text relative">
-                                <h3 id="name-0" class="text-lg md:text-xl font-black mb-1">ส.อ.สรรเสริญ แก้วพรม</h3>
-                                <p id="pos-0" class="text-blue-200 font-bold text-xs md:text-sm">จนท.ศสส.บก.ควบคุม 2</p>
-                                <button onclick="openEditMemberModal(0)" class="absolute -right-6 md:-right-8 top-1 opacity-0 group-hover/text:opacity-100 transition-opacity text-blue-300 hover:text-white">
-                                    <i class="ph-bold ph-pencil-simple"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Member 2 -->
-                        <div class="flex flex-col items-center w-full md:w-1/2 relative">
-                            <div class="org-line h-8 md:h-12"></div>
-                            <div id="member-1" class="group relative bg-white p-2 rounded-[2rem] shadow-2xl transition-all hover:scale-105">
-                                <div class="w-40 h-52 md:w-48 md:h-60 rounded-[1.8rem] overflow-hidden bg-slate-100 relative">
-                                    <img src="" alt="Photo" class="w-full h-full object-cover hidden">
-                                    <div class="placeholder-icon w-full h-full flex items-center justify-center text-slate-300 bg-slate-50">
-                                        <i class="ph ph-user text-5xl md:text-6xl"></i>
-                                    </div>
-                                    <button onclick="document.getElementById('memberInput-1').click()" class="absolute inset-0 bg-black/40 text-white opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-xs font-bold gap-2">
-                                        <i class="ph-bold ph-camera text-2xl"></i>
-                                        เปลี่ยนรูป
-                                    </button>
-                                    <input type="file" id="memberInput-1" class="hidden" accept="image/*" onchange="uploadMemberPhoto(this, 1)">
-                                </div>
-                            </div>
-                            <div class="text-center mt-6 group/text relative">
-                                <h3 id="name-1" class="text-lg md:text-xl font-black mb-1">ส.อ.ชาติชาย ตรีแสน</h3>
-                                <p id="pos-1" class="text-blue-200 font-bold text-xs md:text-sm">จนท.ศสส.บก.ควบคุม 2</p>
-                                <button onclick="openEditMemberModal(1)" class="absolute -right-6 md:-right-8 top-1 opacity-0 group-hover/text:opacity-100 transition-opacity text-blue-300 hover:text-white">
-                                    <i class="ph-bold ph-pencil-simple"></i>
-                                </button>
-                            </div>
-                        </div>
+                    <div id="orgMembersContainer" class="flex flex-wrap justify-center gap-10 md:gap-12 w-full max-w-6xl mt-6">
+                        <!-- Members will be rendered dynamically -->
                     </div>
                 </div>
             </div>
@@ -420,8 +471,20 @@ textarea:focus {
                             <p id="missionText" class="text-lg font-bold leading-relaxed">
                                 <!-- Dynamic Mission -->
                             </p>
+                            <div class="admin-only mt-4 flex justify-center">
+                                <button type="button" onclick="openEditorModal('mission')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition-all">
+                                    <i class="ph-bold ph-pencil-simple"></i> แก้ไขภารกิจ
+                                </button>
+                            </div>
                         </div>
                     </div>
+                </div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-extrabold text-slate-700">หน้าที่รับผิดชอบหลัก</h3>
+                    <button type="button" onclick="openEditorModal('duty')" class="admin-only inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all">
+                        <i class="ph-bold ph-plus"></i> เพิ่มหน้าที่รับผิดชอบ
+                    </button>
                 </div>
 
                 <div id="dutiesList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -433,13 +496,16 @@ textarea:focus {
         <!-- 3. การแบ่งมอบหน้าที่ปฏิบัติงาน (Task Assignment) -->
         <section class="py-16 px-6 bg-slate-50 border-y border-slate-200">
             <div class="max-w-6xl mx-auto">
-                <div class="flex items-center justify-between mb-10">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
                     <div class="flex items-center gap-4">
                         <div class="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
                             <i class="ph-bold ph-list-checks text-2xl"></i>
                         </div>
                         <h2 class="text-3xl font-black text-slate-800">การแบ่งมอบหน้าที่ปฏิบัติงาน</h2>
                     </div>
+                    <button type="button" onclick="openEditorModal('task')" class="admin-only inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-all">
+                        <i class="ph-bold ph-plus"></i> เพิ่มรายการงาน
+                    </button>
                 </div>
 
                 <div class="bg-white rounded-[2.5rem] shadow-sm border border-slate-200 overflow-hidden">
@@ -448,6 +514,7 @@ textarea:focus {
                             <tr class="bg-slate-800 text-white">
                                 <th class="px-8 py-6 font-black uppercase text-sm w-48 border-r border-slate-700">ประเภทงาน</th>
                                 <th class="px-8 py-6 font-black uppercase text-sm">รายละเอียดการปฏิบัติ</th>
+                                <th class="admin-only px-6 py-6 font-black uppercase text-sm w-32 text-center">จัดการ</th>
                             </tr>
                         </thead>
                         <tbody id="taskAssignmentBody" class="divide-y divide-slate-100">
@@ -461,11 +528,16 @@ textarea:focus {
         <!-- 4. แผนการปฏิบัติงานประจำวัน (Daily Plan) -->
         <section class="py-16 px-6">
             <div class="max-w-6xl mx-auto">
-                <div class="flex items-center gap-4 mb-10">
-                    <div class="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
-                        <i class="ph-bold ph-calendar-blank text-2xl"></i>
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                            <i class="ph-bold ph-calendar-blank text-2xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-black text-slate-800">แผนการปฏิบัติงานประจำวัน</h2>
                     </div>
-                    <h2 class="text-3xl font-black text-slate-800">แผนการปฏิบัติงานประจำวัน</h2>
+                    <button type="button" onclick="openEditorModal('daily_plan')" class="admin-only inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition-all">
+                        <i class="ph-bold ph-plus"></i> เพิ่มแผนปฏิบัติงาน
+                    </button>
                 </div>
 
                 <div class="bg-white rounded-[2.5rem] shadow-sm border border-slate-200 overflow-hidden">
@@ -474,6 +546,7 @@ textarea:focus {
                             <tr class="bg-slate-800 text-white">
                                 <th class="px-8 py-6 font-black uppercase text-sm w-48 border-r border-slate-700">วัน</th>
                                 <th class="px-8 py-6 font-black uppercase text-sm">รายละเอียดการปฏิบัติ</th>
+                                <th class="admin-only px-6 py-6 font-black uppercase text-sm w-32 text-center">จัดการ</th>
                             </tr>
                         </thead>
                         <tbody id="dailyPlanBody" class="divide-y divide-slate-100">
@@ -496,19 +569,29 @@ textarea:focus {
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-200 group relative">
-                        <h3 class="text-xl font-black mb-8 flex items-center gap-4 text-slate-500">
-                            การรับ-ส่งข้อมูล ระหว่าง บก.ควบคุม 2 กับ ชป.
-                        </h3>
-                        <ul id="transmission1" class="space-y-6">
+                        <div class="flex items-start justify-between gap-3 mb-8">
+                            <h3 class="text-xl font-black text-slate-500">
+                                การรับ-ส่งข้อมูล ระหว่าง บก.ควบคุม 2 กับ ชป.
+                            </h3>
+                            <button type="button" onclick="openEditorModal('t1')" class="admin-only shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-bold transition-colors">
+                                <i class="ph-bold ph-plus"></i> เพิ่ม
+                            </button>
+                        </div>
+                        <ul id="transmission1" class="space-y-4">
                             <!-- Dynamic List -->
                         </ul>
                     </div>
 
                     <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-200 group relative">
-                        <h3 class="text-xl font-black mb-8 flex items-center gap-4 text-slate-500">
-                            การรับ-ส่งข้อมูล ระหว่าง บก.ควบคุม 2 กับ นสศ. และ กกล.ฯ
-                        </h3>
-                        <ul id="transmission2" class="space-y-6">
+                        <div class="flex items-start justify-between gap-3 mb-8">
+                            <h3 class="text-xl font-black text-slate-500">
+                                การรับ-ส่งข้อมูล ระหว่าง บก.ควบคุม 2 กับ นสศ. และ กกล.ฯ
+                            </h3>
+                            <button type="button" onclick="openEditorModal('t2')" class="admin-only shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-bold transition-colors">
+                                <i class="ph-bold ph-plus"></i> เพิ่ม
+                            </button>
+                        </div>
+                        <ul id="transmission2" class="space-y-4">
                             <!-- Dynamic List -->
                         </ul>
                     </div>
@@ -528,19 +611,29 @@ textarea:focus {
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-200 group relative">
-                        <h3 class="text-xl font-black mb-8 flex items-center gap-4 text-slate-500">
-                            ติดต่อ บก.ควบคุม 2 กับ ชป.
-                        </h3>
-                        <ul id="contact1" class="space-y-6">
+                        <div class="flex items-start justify-between gap-3 mb-8">
+                            <h3 class="text-xl font-black text-slate-500">
+                                ติดต่อ บก.ควบคุม 2 กับ ชป.
+                            </h3>
+                            <button type="button" onclick="openEditorModal('c1')" class="admin-only shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-bold transition-colors">
+                                <i class="ph-bold ph-plus"></i> เพิ่ม
+                            </button>
+                        </div>
+                        <ul id="contact1" class="space-y-4">
                             <!-- Dynamic List -->
                         </ul>
                     </div>
 
                     <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-slate-200 group relative">
-                        <h3 class="text-xl font-black mb-8 flex items-center gap-4 text-slate-500">
-                            ติดต่อ บก.ควบคุม 2 กับ นสศ. และ กกล.ฯ
-                        </h3>
-                        <ul id="contact2" class="space-y-6">
+                        <div class="flex items-start justify-between gap-3 mb-8">
+                            <h3 class="text-xl font-black text-slate-500">
+                                ติดต่อ บก.ควบคุม 2 กับ นสศ. และ กกล.ฯ
+                            </h3>
+                            <button type="button" onclick="openEditorModal('c2')" class="admin-only shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-bold transition-colors">
+                                <i class="ph-bold ph-plus"></i> เพิ่ม
+                            </button>
+                        </div>
+                        <ul id="contact2" class="space-y-4">
                             <!-- Dynamic List -->
                         </ul>
                     </div>
@@ -559,11 +652,11 @@ textarea:focus {
         </div>
     </footer>
 
-    <!-- Edit Member Modal -->
+    <!-- Edit / Add Member Modal -->
     <div id="editMemberModal" class="fixed inset-0 z-[100] hidden bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-4">
         <div class="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200">
             <div class="px-8 py-5 bg-white border-b border-slate-100 flex justify-between items-center">
-                <h3 class="text-lg font-bold text-slate-800">แก้ไขข้อมูลกำลังพล</h3>
+                <h3 id="editMemberModalTitle" class="text-lg font-bold text-slate-800">แก้ไขข้อมูลกำลังพล</h3>
                 <button onclick="closeEditMemberModal()" class="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-slate-100 text-slate-400">
                     <i class="ph-bold ph-x"></i>
                 </button>
@@ -572,15 +665,75 @@ textarea:focus {
                 <input type="hidden" id="editMemberIndex">
                 <div>
                     <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 pl-1">ยศ - ชื่อ - สกุล</label>
-                    <input type="text" id="editMemberName" required class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none bg-slate-50 font-semibold">
+                    <input type="text" id="editMemberName" required class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none bg-slate-50 font-semibold" placeholder="เช่น ส.อ.สมชาย ใจดี">
                 </div>
                 <div>
                     <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 pl-1">ตำแหน่ง</label>
-                    <input type="text" id="editMemberPos" required class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none bg-slate-50 font-semibold">
+                    <input type="text" id="editMemberPos" required class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none bg-slate-50 font-semibold" placeholder="เช่น จนท.ศสส.บก.ควบคุม 2">
                 </div>
                 <div class="pt-4 flex gap-3">
+                    <button type="button" id="deleteMemberModalBtn" onclick="deleteMemberFromModal()" class="hidden px-4 py-3 rounded-xl font-bold bg-red-50 text-red-600 hover:bg-red-100">ลบ</button>
                     <button type="button" onclick="closeEditMemberModal()" class="flex-1 py-3 rounded-xl font-bold bg-slate-100 text-slate-500 hover:bg-slate-200">ยกเลิก</button>
                     <button type="submit" class="flex-1 py-3 rounded-xl font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/20">บันทึกข้อมูล</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Universal Content Editor Modal -->
+    <div id="contentEditorModal" class="fixed inset-0 z-[100] hidden bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-4">
+        <div class="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200">
+            <div class="px-8 py-5 bg-white border-b border-slate-100 flex justify-between items-center">
+                <h3 id="editorModalTitle" class="text-lg font-bold text-slate-800">แก้ไขข้อมูล</h3>
+                <button type="button" onclick="closeEditorModal()" class="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-slate-100 text-slate-400">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+            </div>
+            <form id="contentEditorForm" onsubmit="handleSaveEditor(event)" class="p-8 space-y-4">
+                <input type="hidden" id="editorType">
+                <input type="hidden" id="editorIndex">
+                <div id="editorPrimaryGroup" class="hidden">
+                    <label id="editorPrimaryLabel" class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 pl-1">หัวข้อ</label>
+                    <input type="text" id="editorPrimaryInput" class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none bg-slate-50 font-semibold">
+                </div>
+                <div>
+                    <label id="editorDetailLabel" class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 pl-1">รายละเอียด</label>
+                    <textarea id="editorDetailInput" rows="4" required class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none bg-slate-50 font-semibold"></textarea>
+                </div>
+                <div class="pt-4 flex gap-3">
+                    <button type="button" onclick="closeEditorModal()" class="flex-1 py-3 rounded-xl font-bold bg-slate-100 text-slate-500 hover:bg-slate-200">ยกเลิก</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/20">บันทึกข้อมูล</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="fixed inset-0 z-[110] hidden bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-4">
+        <div class="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-md overflow-hidden border border-slate-200">
+            <div class="px-8 py-5 bg-white border-b border-slate-100 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i class="ph-bold ph-shield-check text-blue-600"></i> เข้าสู่ระบบแอดมิน
+                </h3>
+                <button type="button" onclick="closeAdminLoginModal()" class="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-slate-100 text-slate-400">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+            </div>
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="p-8 space-y-4">
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 pl-1">ชื่อผู้ใช้ (ID)</label>
+                    <input type="text" id="adminUserInput" required autocomplete="username" class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none bg-slate-50 font-semibold" placeholder="กรอก ID แอดมิน">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 pl-1">รหัสผ่าน (PASS)</label>
+                    <input type="password" id="adminPassInput" required autocomplete="current-password" class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none bg-slate-50 font-semibold" placeholder="กรอกรหัสผ่าน">
+                </div>
+                <p id="adminLoginError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5">
+                    ID หรือรหัสผ่านไม่ถูกต้อง
+                </p>
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeAdminLoginModal()" class="flex-1 py-3 rounded-xl font-bold bg-slate-100 text-slate-500 hover:bg-slate-200">ยกเลิก</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/20">เข้าสู่ระบบ</button>
                 </div>
             </form>
         </div>
@@ -600,9 +753,133 @@ textarea:focus {
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
+        // MD5 Admin Authentication (Credentials stored as MD5 hashes only)
+        const ADMIN_USER_MD5 = '21232f297a57a5a743894a0e4a801fc3';
+        const ADMIN_PASS_MD5 = 'c84258e9c39059a89ab77d846ddab909';
+        const ADMIN_SESSION_KEY = 'ops_comm_admin_token';
+        let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_PASS_MD5;
+
+        function md5(str) {
+            function cmn(q, a, b, x, s, t) {
+                a = (((a + q) | 0) + ((x + t) | 0)) | 0;
+                return (((a << s) | (a >>> (32 - s))) + b) | 0;
+            }
+            function ff(a, b, c, d, x, s, t) { return cmn((b & c) | ((~b) & d), a, b, x, s, t); }
+            function gg(a, b, c, d, x, s, t) { return cmn((b & d) | (c & (~d)), a, b, x, s, t); }
+            function hh(a, b, c, d, x, s, t) { return cmn(b ^ c ^ d, a, b, x, s, t); }
+            function ii(a, b, c, d, x, s, t) { return cmn(c ^ (b | (~d)), a, b, x, s, t); }
+            function md5blk(s) {
+                const md5blks = [];
+                for (let i = 0; i < 64; i += 4) {
+                    md5blks[i >> 2] = s.charCodeAt(i) + (s.charCodeAt(i + 1) << 8) + (s.charCodeAt(i + 2) << 16) + (s.charCodeAt(i + 3) << 24);
+                }
+                return md5blks;
+            }
+            function md5cycle(x, k) {
+                let [a, b, c, d] = x;
+                a = ff(a, b, c, d, k[0], 7, -680876936); d = ff(d, a, b, c, k[1], 12, -389564586); c = ff(c, d, a, b, k[2], 17, 606105819); b = ff(b, c, d, a, k[3], 22, -1044525330);
+                a = ff(a, b, c, d, k[4], 7, -176418897); d = ff(d, a, b, c, k[5], 12, 1200080426); c = ff(c, d, a, b, k[6], 17, -1473231341); b = ff(b, c, d, a, k[7], 22, -45705983);
+                a = ff(a, b, c, d, k[8], 7, 1770035416); d = ff(d, a, b, c, k[9], 12, -1958414417); c = ff(c, d, a, b, k[10], 17, -42063); b = ff(b, c, d, a, k[11], 22, -1990404162);
+                a = ff(a, b, c, d, k[12], 7, 1804603682); d = ff(d, a, b, c, k[13], 12, -40341101); c = ff(c, d, a, b, k[14], 17, -1502002290); b = ff(b, c, d, a, k[15], 22, 1236535329);
+                a = gg(a, b, c, d, k[1], 5, -165796510); d = gg(d, a, b, c, k[6], 9, -1069501632); c = gg(c, d, a, b, k[11], 14, 643717713); b = gg(b, c, d, a, k[0], 20, -373897302);
+                a = gg(a, b, c, d, k[5], 5, -701558691); d = gg(d, a, b, c, k[10], 9, 38016083); c = gg(c, d, a, b, k[15], 14, -660478335); b = gg(b, c, d, a, k[4], 20, -405537848);
+                a = gg(a, b, c, d, k[9], 5, 568446438); d = gg(d, a, b, c, k[14], 9, -1019803690); c = gg(c, d, a, b, k[3], 14, -187363961); b = gg(b, c, d, a, k[8], 20, 1163531501);
+                a = gg(a, b, c, d, k[13], 5, -1444681467); d = gg(d, a, b, c, k[2], 9, -51403784); c = gg(c, d, a, b, k[7], 14, 1735328473); b = gg(b, c, d, a, k[12], 20, -1926607734);
+                a = hh(a, b, c, d, k[5], 4, -378558); d = hh(d, a, b, c, k[8], 11, -2022574463); c = hh(c, d, a, b, k[11], 16, 1839030562); b = hh(b, c, d, a, k[14], 23, -35309556);
+                a = hh(a, b, c, d, k[1], 4, -1530992060); d = hh(d, a, b, c, k[4], 11, 1272893353); c = hh(c, d, a, b, k[7], 16, -155497632); b = hh(b, c, d, a, k[10], 23, -1094730640);
+                a = hh(a, b, c, d, k[13], 4, 681279174); d = hh(d, a, b, c, k[0], 11, -358537222); c = hh(c, d, a, b, k[3], 16, -722521979); b = hh(b, c, d, a, k[6], 23, 76029189);
+                a = hh(a, b, c, d, k[9], 4, -640364487); d = hh(d, a, b, c, k[12], 11, -421815835); c = hh(c, d, a, b, k[15], 16, 530742520); b = hh(b, c, d, a, k[2], 23, -995338651);
+                a = ii(a, b, c, d, k[0], 6, -198630844); d = ii(d, a, b, c, k[7], 10, 1126891415); c = ii(c, d, a, b, k[14], 15, -1416354905); b = ii(b, c, d, a, k[5], 21, -57434055);
+                a = ii(a, b, c, d, k[12], 6, 1700485571); d = ii(d, a, b, c, k[3], 10, -1894986606); c = ii(c, d, a, b, k[10], 15, -1051523); b = ii(b, c, d, a, k[1], 21, -2054922799);
+                a = ii(a, b, c, d, k[8], 6, 1873313359); d = ii(d, a, b, c, k[15], 10, -30611744); c = ii(c, d, a, b, k[6], 15, -1560198380); b = ii(b, c, d, a, k[13], 21, 1309151649);
+                a = ii(a, b, c, d, k[4], 6, -145523070); d = ii(d, a, b, c, k[11], 10, -1120210379); c = ii(c, d, a, b, k[2], 15, 718787259); b = ii(b, c, d, a, k[9], 21, -343485551);
+                x[0] = (a + x[0]) | 0; x[1] = (b + x[1]) | 0; x[2] = (c + x[2]) | 0; x[3] = (d + x[3]) | 0;
+            }
+            const utf8 = unescape(encodeURIComponent(str));
+            const n = utf8.length;
+            let state = [1732584193, -271733879, -1732584194, 271733878];
+            let i;
+            for (i = 64; i <= n; i += 64) md5cycle(state, md5blk(utf8.substring(i - 64, i)));
+            const tail = new Array(16).fill(0);
+            const rem = utf8.substring(i - 64);
+            for (let j = 0; j < rem.length; j++) tail[j >> 2] |= rem.charCodeAt(j) << ((j % 4) << 3);
+            tail[rem.length >> 2] |= 0x80 << ((rem.length % 4) << 3);
+            if (rem.length > 55) { md5cycle(state, tail); tail.fill(0); }
+            tail[14] = n * 8;
+            md5cycle(state, tail);
+            return state.map(v => {
+                let h = '';
+                for (let j = 0; j < 4; j++) h += ('0' + ((v >>> (j * 8)) & 0xff).toString(16)).slice(-2);
+                return h;
+            }).join('');
+        }
+
+        function applyAdminUI() {
+            document.body.classList.toggle('is-admin', isAdmin);
+            const loginBtn = document.getElementById('btnAdminLogin');
+            if (loginBtn) loginBtn.classList.toggle('hidden', isAdmin);
+        }
+
+        function openAdminLoginModal() {
+            document.getElementById('adminLoginForm').reset();
+            document.getElementById('adminLoginError').classList.add('hidden');
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('adminUserInput').focus(), 50);
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('adminUserInput').value.trim();
+            const p = document.getElementById('adminPassInput').value;
+            if (md5(u) === ADMIN_USER_MD5 && md5(p) === ADMIN_PASS_MD5) {
+                isAdmin = true;
+                sessionStorage.setItem(ADMIN_SESSION_KEY, ADMIN_PASS_MD5);
+                applyAdminUI();
+                closeAdminLoginModal();
+            } else {
+                document.getElementById('adminLoginError').classList.remove('hidden');
+            }
+        }
+
+        function adminLogout() {
+            isAdmin = false;
+            sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            applyAdminUI();
+        }
+
+        function requireAdmin() {
+            if (isAdmin) return true;
+            openAdminLoginModal();
+            return false;
+        }
+
+        applyAdminUI();
+
         let orgData = [];
+        let currentSubtitle = "ฝสส.บก.ควบคุม 2";
+        let currentMission = "";
+        let dutiesData = [];
+        let tasksData = [];
+        let dailyPlanData = [];
+        let transData = { t1: [], t2: [] };
+        let contactsData = { c1: [], c2: [] };
+
+        function toArr(val) {
+            if (Array.isArray(val)) return val.filter(x => x !== null && x !== undefined);
+            if (val && typeof val === 'object') return Object.values(val).filter(x => x !== null && x !== undefined);
+            return [];
+        }
+
+        function escHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
 
         function uploadLogo(input) {
+            if (!requireAdmin()) { input.value = ''; return; }
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
@@ -616,6 +893,7 @@ textarea:focus {
         }
 
         function uploadMemberPhoto(input, index) {
+            if (!requireAdmin()) { input.value = ''; return; }
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
@@ -628,11 +906,25 @@ textarea:focus {
             }
         }
 
+        function openAddMemberModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('editMemberModalTitle').innerText = 'เพิ่มกำลังพลใหม่';
+            document.getElementById('editMemberIndex').value = '';
+            document.getElementById('editMemberName').value = '';
+            document.getElementById('editMemberPos').value = '';
+            document.getElementById('deleteMemberModalBtn').classList.add('hidden');
+            document.getElementById('editMemberModal').classList.remove('hidden');
+        }
+
         function openEditMemberModal(index) {
+            if (!requireAdmin()) return;
             const member = orgData[index];
+            if (!member) return;
+            document.getElementById('editMemberModalTitle').innerText = 'แก้ไขข้อมูลกำลังพล';
             document.getElementById('editMemberIndex').value = index;
-            document.getElementById('editMemberName').value = member.name;
-            document.getElementById('editMemberPos').value = member.pos;
+            document.getElementById('editMemberName').value = member.name || '';
+            document.getElementById('editMemberPos').value = member.pos || '';
+            document.getElementById('deleteMemberModalBtn').classList.remove('hidden');
             document.getElementById('editMemberModal').classList.remove('hidden');
         }
 
@@ -640,55 +932,127 @@ textarea:focus {
             document.getElementById('editMemberModal').classList.add('hidden');
         }
 
+        function deleteMember(index) {
+            if (!requireAdmin()) return;
+            const member = orgData[index];
+            if (!member) return;
+            if (!confirm(`ต้องการลบ "${member.name}" ออกจากโครงสร้างการจัดกำลังใช่หรือไม่?`)) return;
+            const next = orgData.filter((_, i) => i !== index);
+            db.ref('ops_comm/org_structure').set(next)
+                .then(() => closeEditMemberModal())
+                .catch(err => alert('เกิดข้อผิดพลาด: ' + err.message));
+        }
+
+        function deleteMemberFromModal() {
+            const idxVal = document.getElementById('editMemberIndex').value;
+            if (idxVal === '') return;
+            deleteMember(Number(idxVal));
+        }
+
         function handleSaveMember(e) {
             e.preventDefault();
-            const index = document.getElementById('editMemberIndex').value;
-            const name = document.getElementById('editMemberName').value;
-            const pos = document.getElementById('editMemberPos').value;
+            if (!requireAdmin()) return;
+            const indexVal = document.getElementById('editMemberIndex').value;
+            const name = document.getElementById('editMemberName').value.trim();
+            const pos = document.getElementById('editMemberPos').value.trim();
+            if (!name || !pos) return;
 
-            db.ref(`ops_comm/org_structure/${index}`).update({
-                name: name,
-                pos: pos
-            }).then(() => {
-                alert('บันทึกข้อมูลสำเร็จ');
-                closeEditMemberModal();
-            }).catch(err => alert('เกิดข้อผิดพลาด: ' + err.message));
+            if (indexVal === '') {
+                const next = [...orgData, { name, pos, img: "" }];
+                db.ref('ops_comm/org_structure').set(next)
+                    .then(() => {
+                        alert('เพิ่มกำลังพลสำเร็จ');
+                        closeEditMemberModal();
+                    })
+                    .catch(err => alert('เกิดข้อผิดพลาด: ' + err.message));
+            } else {
+                db.ref(`ops_comm/org_structure/${indexVal}`).update({
+                    name: name,
+                    pos: pos
+                }).then(() => {
+                    alert('บันทึกข้อมูลสำเร็จ');
+                    closeEditMemberModal();
+                }).catch(err => alert('เกิดข้อผิดพลาด: ' + err.message));
+            }
         }
 
         function renderOrg() {
-            orgData.forEach((member, index) => {
-                const nameEl = document.getElementById(`name-${index}`);
-                const posEl = document.getElementById(`pos-${index}`);
-                const memberCard = document.getElementById(`member-${index}`);
-                
-                if (nameEl) nameEl.innerText = member.name;
-                if (posEl) posEl.innerText = member.pos;
-                
-                if (memberCard) {
-                    const imgTag = memberCard.querySelector('img');
-                    const placeholder = memberCard.querySelector('.placeholder-icon');
-                    
-                    if (member.img) {
-                        imgTag.src = member.img;
-                        imgTag.classList.remove('hidden');
-                        placeholder.classList.add('hidden');
-                    } else {
-                        imgTag.classList.add('hidden');
-                        placeholder.classList.remove('hidden');
-                    }
-                }
-            });
+            const container = document.getElementById('orgMembersContainer');
+            const countBadge = document.getElementById('orgCountBadge');
+            const lineTop = document.getElementById('orgConnectorTop');
+            const lineH = document.getElementById('orgConnectorH');
+            if (!container) return;
+
+            if (countBadge) countBadge.innerText = `${orgData.length} นาย`;
+            if (lineTop) lineTop.classList.toggle('hidden', orgData.length === 0);
+            if (lineH) lineH.classList.toggle('hidden', orgData.length < 2);
+
+            if (orgData.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 px-6 rounded-2xl bg-white/10 border border-white/20 text-blue-100">
+                        <p class="font-bold mb-3">ยังไม่มีรายชื่อกำลังพลในโครงสร้าง</p>
+                        <button type="button" onclick="openAddMemberModal()" class="admin-only px-4 py-2 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-blue-50 transition-all">
+                            + เพิ่มกำลังพลคนแรก
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = orgData.map((member, index) => `
+                <div class="flex flex-col items-center w-56 md:w-60 relative">
+                    <div id="member-${index}" class="group relative bg-white p-2 rounded-[2rem] shadow-2xl transition-all hover:scale-105">
+                        <div class="w-40 h-52 md:w-48 md:h-60 rounded-[1.8rem] overflow-hidden bg-slate-100 relative">
+                            ${member.img
+                                ? `<img src="${member.img}" alt="Photo" class="w-full h-full object-cover">`
+                                : `<div class="placeholder-icon w-full h-full flex items-center justify-center text-slate-300 bg-slate-50"><i class="ph ph-user text-5xl md:text-6xl"></i></div>`
+                            }
+                            <button type="button" onclick="document.getElementById('memberInput-${index}').click()" class="admin-only absolute inset-0 bg-black/40 text-white opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-xs font-bold gap-2">
+                                <i class="ph-bold ph-camera text-2xl"></i>
+                                เปลี่ยนรูป
+                            </button>
+                            <input type="file" id="memberInput-${index}" class="hidden" accept="image/*" onchange="uploadMemberPhoto(this, ${index})">
+                        </div>
+                    </div>
+                    <div class="text-center mt-5">
+                        <h3 id="name-${index}" class="text-lg md:text-xl font-black mb-1">${member.name || ''}</h3>
+                        <p id="pos-${index}" class="text-blue-200 font-bold text-xs md:text-sm">${member.pos || ''}</p>
+                        <div class="admin-only mt-2.5 flex items-center justify-center gap-2">
+                            <button type="button" onclick="openEditMemberModal(${index})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 text-xs font-semibold transition-colors" title="แก้ไข">
+                                <i class="ph-bold ph-pencil-simple"></i> แก้ไข
+                            </button>
+                            <button type="button" onclick="deleteMember(${index})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-200 text-xs font-semibold transition-colors" title="ลบ">
+                                <i class="ph-bold ph-trash"></i> ลบ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
         }
 
         function renderDuties(duties) {
             const container = document.getElementById('dutiesList');
             if (!container) return;
-            container.innerHTML = duties.map(duty => `
-                <div class="p-6 bg-white rounded-3xl border border-slate-100 shadow-sm flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
-                        <i class="ph-bold ph-check-circle text-2xl"></i>
+            if (!duties.length) {
+                container.innerHTML = `<div class="col-span-full text-center py-8 bg-white rounded-3xl border border-dashed border-slate-300 text-slate-400 font-bold">ยังไม่มีรายการหน้าที่รับผิดชอบ กด "+ เพิ่มหน้าที่รับผิดชอบ" เพื่อเพิ่มข้อมูล</div>`;
+                return;
+            }
+            container.innerHTML = duties.map((duty, i) => `
+                <div class="p-6 bg-white rounded-3xl border border-slate-100 shadow-sm flex items-start justify-between gap-4 group">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                            <i class="ph-bold ph-check-circle text-2xl"></i>
+                        </div>
+                        <p class="text-slate-600 font-bold leading-relaxed">${escHtml(duty)}</p>
                     </div>
-                    <p class="text-slate-600 font-bold leading-relaxed">${duty}</p>
+                    <div class="admin-only flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="openEditorModal('duty', ${i})" class="p-2 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="แก้ไข">
+                            <i class="ph-bold ph-pencil-simple"></i>
+                        </button>
+                        <button type="button" onclick="deleteEditorItem('duty', ${i})" class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="ลบ">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </div>
                 </div>
             `).join('');
         }
@@ -696,10 +1060,22 @@ textarea:focus {
         function renderTasks(tasks) {
             const body = document.getElementById('taskAssignmentBody');
             if (!body) return;
-            body.innerHTML = tasks.map(task => `
+            if (!tasks.length) {
+                body.innerHTML = `<tr><td colspan="3" class="px-8 py-10 text-center text-slate-400 font-bold">ยังไม่มีรายการงาน</td></tr>`;
+                return;
+            }
+            body.innerHTML = tasks.map((task, i) => `
                 <tr>
-                    <td class="px-8 py-6 font-bold text-slate-800 border-r border-slate-100 bg-slate-50/50">${task.type}</td>
-                    <td class="px-8 py-6 text-slate-600 font-medium leading-relaxed">${task.detail.replace(/\n/g, '<br>')}</td>
+                    <td class="px-8 py-6 font-bold text-slate-800 border-r border-slate-100 bg-slate-50/50">${escHtml(task.type)}</td>
+                    <td class="px-8 py-6 text-slate-600 font-medium leading-relaxed">${escHtml(task.detail).replace(/\n/g, '<br>')}</td>
+                    <td class="admin-only px-4 py-6 text-center whitespace-nowrap">
+                        <button type="button" onclick="openEditorModal('task', ${i})" class="p-2 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="แก้ไข">
+                            <i class="ph-bold ph-pencil-simple"></i>
+                        </button>
+                        <button type="button" onclick="deleteEditorItem('task', ${i})" class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="ลบ">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </td>
                 </tr>
             `).join('');
         }
@@ -707,10 +1083,22 @@ textarea:focus {
         function renderDailyPlan(plan) {
             const body = document.getElementById('dailyPlanBody');
             if (!body) return;
-            body.innerHTML = plan.map(item => `
+            if (!plan.length) {
+                body.innerHTML = `<tr><td colspan="3" class="px-8 py-10 text-center text-slate-400 font-bold">ยังไม่มีแผนปฏิบัติงาน</td></tr>`;
+                return;
+            }
+            body.innerHTML = plan.map((item, i) => `
                 <tr>
-                    <td class="px-8 py-6 font-bold text-slate-800 border-r border-slate-100 bg-slate-50/50">${item.day}</td>
-                    <td class="px-8 py-6 text-slate-600 font-medium leading-relaxed">${item.detail.replace(/\n/g, '<br>')}</td>
+                    <td class="px-8 py-6 font-bold text-slate-800 border-r border-slate-100 bg-slate-50/50">${escHtml(item.day)}</td>
+                    <td class="px-8 py-6 text-slate-600 font-medium leading-relaxed">${escHtml(item.detail).replace(/\n/g, '<br>')}</td>
+                    <td class="admin-only px-4 py-6 text-center whitespace-nowrap">
+                        <button type="button" onclick="openEditorModal('daily_plan', ${i})" class="p-2 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="แก้ไข">
+                            <i class="ph-bold ph-pencil-simple"></i>
+                        </button>
+                        <button type="button" onclick="deleteEditorItem('daily_plan', ${i})" class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="ลบ">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </td>
                 </tr>
             `).join('');
         }
@@ -718,16 +1106,36 @@ textarea:focus {
         function renderTransmission(trans) {
             const t1 = document.getElementById('transmission1');
             const t2 = document.getElementById('transmission2');
-            if (t1) t1.innerHTML = (trans.t1 || []).map(item => `
-                <li class="flex items-start gap-4">
-                    <div class="w-2 h-2 rounded-full bg-blue-500 mt-2 flex-shrink-0"></div>
-                    <span class="text-slate-600 font-bold">${item}</span>
+            if (t1) t1.innerHTML = toArr(trans.t1).map((item, i) => `
+                <li class="flex items-start justify-between gap-3 group/item">
+                    <div class="flex items-start gap-4">
+                        <div class="w-2 h-2 rounded-full bg-blue-500 mt-2 flex-shrink-0"></div>
+                        <span class="text-slate-600 font-bold">${escHtml(item)}</span>
+                    </div>
+                    <div class="admin-only flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="openEditorModal('t1', ${i})" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="แก้ไข">
+                            <i class="ph-bold ph-pencil-simple text-sm"></i>
+                        </button>
+                        <button type="button" onclick="deleteEditorItem('t1', ${i})" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="ลบ">
+                            <i class="ph-bold ph-trash text-sm"></i>
+                        </button>
+                    </div>
                 </li>
             `).join('');
-            if (t2) t2.innerHTML = (trans.t2 || []).map(item => `
-                <li class="flex items-start gap-4">
-                    <div class="w-2 h-2 rounded-full bg-blue-500 mt-2 flex-shrink-0"></div>
-                    <span class="text-slate-600 font-bold">${item}</span>
+            if (t2) t2.innerHTML = toArr(trans.t2).map((item, i) => `
+                <li class="flex items-start justify-between gap-3 group/item">
+                    <div class="flex items-start gap-4">
+                        <div class="w-2 h-2 rounded-full bg-blue-500 mt-2 flex-shrink-0"></div>
+                        <span class="text-slate-600 font-bold">${escHtml(item)}</span>
+                    </div>
+                    <div class="admin-only flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="openEditorModal('t2', ${i})" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="แก้ไข">
+                            <i class="ph-bold ph-pencil-simple text-sm"></i>
+                        </button>
+                        <button type="button" onclick="deleteEditorItem('t2', ${i})" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="ลบ">
+                            <i class="ph-bold ph-trash text-sm"></i>
+                        </button>
+                    </div>
                 </li>
             `).join('');
         }
@@ -735,74 +1143,172 @@ textarea:focus {
         function renderContacts(contacts) {
             const c1 = document.getElementById('contact1');
             const c2 = document.getElementById('contact2');
-            if (c1) c1.innerHTML = (contacts.c1 || []).map(item => `
-                <li class="flex items-start gap-4">
-                    <div class="w-2 h-2 rounded-full bg-blue-500 mt-2 flex-shrink-0"></div>
-                    <span class="text-slate-600 font-bold">${item}</span>
+            if (c1) c1.innerHTML = toArr(contacts.c1).map((item, i) => `
+                <li class="flex items-start justify-between gap-3 group/item">
+                    <div class="flex items-start gap-4">
+                        <div class="w-2 h-2 rounded-full bg-blue-500 mt-2 flex-shrink-0"></div>
+                        <span class="text-slate-600 font-bold">${escHtml(item)}</span>
+                    </div>
+                    <div class="admin-only flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="openEditorModal('c1', ${i})" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="แก้ไข">
+                            <i class="ph-bold ph-pencil-simple text-sm"></i>
+                        </button>
+                        <button type="button" onclick="deleteEditorItem('c1', ${i})" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="ลบ">
+                            <i class="ph-bold ph-trash text-sm"></i>
+                        </button>
+                    </div>
                 </li>
             `).join('');
-            if (c2) c2.innerHTML = (contacts.c2 || []).map(item => `
-                <li class="flex items-start gap-4">
-                    <div class="w-2 h-2 rounded-full bg-blue-500 mt-2 flex-shrink-0"></div>
-                    <span class="text-slate-600 font-bold">${item}</span>
+            if (c2) c2.innerHTML = toArr(contacts.c2).map((item, i) => `
+                <li class="flex items-start justify-between gap-3 group/item">
+                    <div class="flex items-start gap-4">
+                        <div class="w-2 h-2 rounded-full bg-blue-500 mt-2 flex-shrink-0"></div>
+                        <span class="text-slate-600 font-bold">${escHtml(item)}</span>
+                    </div>
+                    <div class="admin-only flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="openEditorModal('c2', ${i})" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="แก้ไข">
+                            <i class="ph-bold ph-pencil-simple text-sm"></i>
+                        </button>
+                        <button type="button" onclick="deleteEditorItem('c2', ${i})" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="ลบ">
+                            <i class="ph-bold ph-trash text-sm"></i>
+                        </button>
+                    </div>
                 </li>
             `).join('');
         }
 
-        function seedInitialData() {
-            if (!confirm('ต้องการโหลดข้อมูลเริ่มต้นใช่หรือไม่? (ข้อมูลเดิมจะถูกเขียนทับ)')) return;
-            
-            const initialData = {
-                header_logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_uN8B7wW5mN3z6_PjH3f6N_6_z_z_z_z_z_z&s",
-                org_subtitle: "ฝสส.บก.ควบคุม 2",
-                org_structure: [
-                    { name: "ส.อ.สรรเสริญ แก้วพรม", pos: "จนท.ศสส.บก.ควบคุม 2", img: "" },
-                    { name: "ส.อ.ชาติชาย ตรีแสน", pos: "จนท.ศสส.บก.ควบคุม 2", img: "" }
-                ],
-                mission: "ภารกิจปฏิบัติการทางการสื่อสารในการดำเนินการติดต่อสื่อสาร ระหว่าง บก.ควบคุม 2 กับ นขต., บก.ควบคุม 2 กับ นสศ. และ บก.ควบคุม 2 กับ กกล.ฯ",
-                duties: [
-                    "รับ-ส่งข้อมูล ข่าวสาร ชป., นสศ. และ กกล.ฯ",
-                    "เสนอ และแจกจ่าย เอกสาร",
-                    "รับ-ส่ง เอกสารไปรษณีย์",
-                    "จัดทำบัญชีรายชื่อหมายเลขโทรศัพท์กำลังพล / ข่ายการติดต่อสื่อสาร",
-                    "ดำรงการติดต่อสื่อสารกับหน่วยเหนือ",
-                    "จัดเตรียมระบบห้องประชุม",
-                    "ดูแล ระบบอินเทอร์เน็ต ระบบเครือข่าย ระบบฐานข้อมูล และกล้องวงจรปิด",
-                    "ดูแลรักษา ซ่อมบำรุง คอมพิวเตอร์",
-                    "ดูแลรักษาจัดการระบบ ซอฟต์แวร์ และฮาร์ดแวร์",
-                    "สนับสนุนงานอื่นๆ ตามคำสั่ง ผบช."
-                ],
-                tasks: [
-                    { type: "ปจว.", detail: "1) รับ-ส่งข้อมูล ข่าวสาร, เอกสารภายในหน่วย และภายนอกหน่วย\n2) เสนอ และแจกจ่ายเอกสาร" },
-                    { type: "ปจส.", detail: "1) จัดเตรียมห้องประชุม กับ นสศ. และภายใน บก.ควบคุม 2\n2) รับ-ส่ง เอกสารไปรษณีย์" },
-                    { type: "ปจด.", detail: "1) รับ-ส่งข้อมูล ข่าวสาร เอกสาร ปจด. จากทุก ชปม.\n2) ขึ้นข่ายการติดต่อสื่อสารกับ นสศ. วงรอบ 1 เดือน" },
-                    { type: "3 เดือน", detail: "ทำความสะอาดคอมพิวเตอร์ภายในสำนักงาน" },
-                    { type: "6 เดือน", detail: "จัดทำบัญชีรายชื่อหมายเลขโทรศัพท์/ข่ายการติดต่อต่างๆ" },
-                    { type: "1 ปี", detail: "เบิกแบตเตอรี่วิทยุสายสนามผ่านทางระบบ E-Army" },
-                    { type: "อื่นๆ", detail: "1) ซ่อมบำรุง คอมพิวเตอร์\n2) ดูแล ระบบเครือข่ายอินเทอร์เน็ต\n3) สนับสนุนงานอื่นๆ ตามคำสั่ง ผบช." }
-                ],
-                daily_plan: [
-                    { day: "วันจันทร์", detail: "0830 รับ – ส่งข้อมูล ข่าวสารประจำวัน" },
-                    { day: "วันอังคาร", detail: "0830 รับ – ส่งข้อมูล ข่าวสารประจำวัน" },
-                    { day: "วันพุธ", detail: "0830 รับ – ส่งข้อมูล ข่าวสารประจำวัน\n0900 ขึ้นระบบประชุมติดตามสถานการณ์ข่าว ผ่าน Google Meet ร่วมกับ ชป." },
-                    { day: "วันพฤหัสบดี", detail: "0830 รับ – ส่งข้อมูล ข่าวสารประจำวัน\n1000 ขึ้นระบบประชุม VTC ประจำสัปดาห์กับ นสศ." },
-                    { day: "วันศุกร์", detail: "0830 รับ – ส่งข้อมูล ข่าวสารประจำวัน\n0900 ขึ้นระบบประชุม ผ่าน Google Meet ร่วมกับ ชป." },
-                    { day: "วันเสาร์", detail: "0930 รับ – ส่งข้อมูล ข่าวสาร ประจำวัน" },
-                    { day: "วันอาทิตย์", detail: "0930 รับ – ส่งข้อมูล ข่าวสาร ประจำวัน" }
-                ],
-                transmission: {
-                    t1: ["รับ-ส่งผ่านระบบ NAS", "รับ-ส่งผ่านระบบไลน์กลุ่ม หรือไลน์ส่วนตัว (กรณี เร่งด่วน)", "การรับ-ส่งไปรษณีย์"],
-                    t2: ["รับ-ส่งผ่านระบบ WorkD โดยใช้ sfob_2@rta.mi.th", "รับ-ส่งผ่านระบบไลน์กลุ่ม หรือไลน์ส่วนตัว (กรณี เร่งด่วน)", "การรับ-ส่งแฟกซ์", "การรับ-ส่งไปรษณีย์"]
-                },
-                contacts: {
-                    c1: ["โทรศัพท์เคลื่อนที่", "โทรศัพท์ประจำสำนักงาน (042-219604)", "ไลน์ส่วนตัว", "ไลน์กลุ่มประสานงาน"],
-                    c2: ["โทรศัพท์เคลื่อนที่", "โทรศัพท์ประจำสำนักงาน (042-219604)", "ไลน์ส่วนตัว", "ไลน์กลุ่มประสานงาน", "การติดต่อทางวิทยุ (PRC-2200)"]
-                }
-            };
+        function openEditorModal(type, index = null) {
+            if (!requireAdmin()) return;
+            document.getElementById('editorType').value = type;
+            document.getElementById('editorIndex').value = index === null ? '' : index;
+            const primaryGroup = document.getElementById('editorPrimaryGroup');
+            const primaryLabel = document.getElementById('editorPrimaryLabel');
+            const primaryInput = document.getElementById('editorPrimaryInput');
+            const detailLabel = document.getElementById('editorDetailLabel');
+            const detailInput = document.getElementById('editorDetailInput');
+            const modalTitle = document.getElementById('editorModalTitle');
 
-            db.ref('ops_comm').set(initialData)
-                .then(() => alert('โหลดข้อมูลสำเร็จ'))
-                .catch(err => alert('เกิดข้อผิดพลาด: ' + err.message));
+            primaryGroup.classList.add('hidden');
+            primaryInput.required = false;
+            primaryInput.value = '';
+            detailInput.value = '';
+
+            if (type === 'subtitle') {
+                modalTitle.innerText = 'แก้ไขชื่อหน่วย / หัวข้อย่อย';
+                detailLabel.innerText = 'ชื่อหน่วย';
+                detailInput.value = currentSubtitle;
+            } else if (type === 'mission') {
+                modalTitle.innerText = 'แก้ไขภารกิจและหน้าที่รับผิดชอบ';
+                detailLabel.innerText = 'ข้อความภารกิจ';
+                detailInput.value = currentMission;
+            } else if (type === 'duty') {
+                modalTitle.innerText = index === null ? 'เพิ่มหน้าที่รับผิดชอบ' : 'แก้ไขหน้าที่รับผิดชอบ';
+                detailLabel.innerText = 'รายละเอียดหน้าที่';
+                if (index !== null) detailInput.value = dutiesData[index] || '';
+            } else if (type === 'task') {
+                modalTitle.innerText = index === null ? 'เพิ่มรายการแบ่งมอบหน้าที่' : 'แก้ไขรายการแบ่งมอบหน้าที่';
+                primaryGroup.classList.remove('hidden');
+                primaryInput.required = true;
+                primaryLabel.innerText = 'ประเภทงาน';
+                detailLabel.innerText = 'รายละเอียดการปฏิบัติ';
+                if (index !== null && tasksData[index]) {
+                    primaryInput.value = tasksData[index].type || '';
+                    detailInput.value = tasksData[index].detail || '';
+                }
+            } else if (type === 'daily_plan') {
+                modalTitle.innerText = index === null ? 'เพิ่มแผนปฏิบัติงานประจำวัน' : 'แก้ไขแผนปฏิบัติงานประจำวัน';
+                primaryGroup.classList.remove('hidden');
+                primaryInput.required = true;
+                primaryLabel.innerText = 'วัน';
+                detailLabel.innerText = 'รายละเอียดการปฏิบัติ';
+                if (index !== null && dailyPlanData[index]) {
+                    primaryInput.value = dailyPlanData[index].day || '';
+                    detailInput.value = dailyPlanData[index].detail || '';
+                }
+            } else if (type === 't1' || type === 't2') {
+                modalTitle.innerText = index === null ? 'เพิ่มรายการการรับ-ส่งข้อมูล' : 'แก้ไขรายการการรับ-ส่งข้อมูล';
+                detailLabel.innerText = 'ช่องทาง / รายละเอียด';
+                if (index !== null) detailInput.value = (transData[type] || [])[index] || '';
+            } else if (type === 'c1' || type === 'c2') {
+                modalTitle.innerText = index === null ? 'เพิ่มช่องทางการติดต่อสื่อสาร' : 'แก้ไขช่องทางการติดต่อสื่อสาร';
+                detailLabel.innerText = 'ช่องทาง / หมายเลขติดต่อ';
+                if (index !== null) detailInput.value = (contactsData[type] || [])[index] || '';
+            }
+
+            document.getElementById('contentEditorModal').classList.remove('hidden');
+        }
+
+        function closeEditorModal() {
+            document.getElementById('contentEditorModal').classList.add('hidden');
+        }
+
+        function handleSaveEditor(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            const type = document.getElementById('editorType').value;
+            const indexVal = document.getElementById('editorIndex').value;
+            const isNew = indexVal === '';
+            const idx = isNew ? -1 : Number(indexVal);
+            const primary = document.getElementById('editorPrimaryInput').value.trim();
+            const detail = document.getElementById('editorDetailInput').value.trim();
+            if (!detail) return;
+
+            let promise;
+            if (type === 'subtitle') {
+                promise = db.ref('ops_comm/org_subtitle').set(detail);
+            } else if (type === 'mission') {
+                promise = db.ref('ops_comm/mission').set(detail);
+            } else if (type === 'duty') {
+                const next = [...dutiesData];
+                if (isNew) next.push(detail); else next[idx] = detail;
+                promise = db.ref('ops_comm/duties').set(next);
+            } else if (type === 'task') {
+                const next = [...tasksData];
+                const obj = { type: primary, detail };
+                if (isNew) next.push(obj); else next[idx] = obj;
+                promise = db.ref('ops_comm/tasks').set(next);
+            } else if (type === 'daily_plan') {
+                const next = [...dailyPlanData];
+                const obj = { day: primary, detail };
+                if (isNew) next.push(obj); else next[idx] = obj;
+                promise = db.ref('ops_comm/daily_plan').set(next);
+            } else if (type === 't1' || type === 't2') {
+                const next = [...toArr(transData[type])];
+                if (isNew) next.push(detail); else next[idx] = detail;
+                promise = db.ref(`ops_comm/transmission/${type}`).set(next);
+            } else if (type === 'c1' || type === 'c2') {
+                const next = [...toArr(contactsData[type])];
+                if (isNew) next.push(detail); else next[idx] = detail;
+                promise = db.ref(`ops_comm/contacts/${type}`).set(next);
+            }
+
+            if (promise) {
+                promise.then(() => {
+                    closeEditorModal();
+                }).catch(err => alert('เกิดข้อผิดพลาด: ' + err.message));
+            }
+        }
+
+        function deleteEditorItem(type, index) {
+            if (!requireAdmin()) return;
+            if (!confirm('ต้องการลบรายการนี้ใช่หรือไม่?')) return;
+            let promise;
+            if (type === 'duty') {
+                promise = db.ref('ops_comm/duties').set(dutiesData.filter((_, i) => i !== index));
+            } else if (type === 'task') {
+                promise = db.ref('ops_comm/tasks').set(tasksData.filter((_, i) => i !== index));
+            } else if (type === 'daily_plan') {
+                promise = db.ref('ops_comm/daily_plan').set(dailyPlanData.filter((_, i) => i !== index));
+            } else if (type === 't1' || type === 't2') {
+                const next = toArr(transData[type]).filter((_, i) => i !== index);
+                promise = db.ref(`ops_comm/transmission/${type}`).set(next);
+            } else if (type === 'c1' || type === 'c2') {
+                const next = toArr(contactsData[type]).filter((_, i) => i !== index);
+                promise = db.ref(`ops_comm/contacts/${type}`).set(next);
+            }
+            if (promise) {
+                promise.catch(err => alert('เกิดข้อผิดพลาด: ' + err.message));
+            }
         }
 
         function loadData() {
@@ -812,46 +1318,55 @@ textarea:focus {
             });
 
             db.ref('ops_comm/org_subtitle').on('value', snapshot => {
-                const subtitle = snapshot.val() || "ฝสส.บก.ควบคุม 2";
-                document.getElementById('orgSubtitle').innerText = subtitle;
+                currentSubtitle = snapshot.val() || "ฝสส.บก.ควบคุม 2";
+                document.getElementById('orgSubtitle').innerText = currentSubtitle;
             });
 
             db.ref('ops_comm/org_structure').on('value', snapshot => {
-                orgData = snapshot.val() || [
-                    { name: "ส.อ.สรรเสริญ แก้วพรม", pos: "จนท.ศสส.บก.ควบคุม 2", img: "" },
-                    { name: "ส.อ.ชาติชาย ตรีแสน", pos: "จนท.ศสส.บก.ควบคุม 2", img: "" }
-                ];
+                const raw = snapshot.val();
+                if (Array.isArray(raw)) {
+                    orgData = raw.filter(Boolean);
+                } else if (raw && typeof raw === 'object') {
+                    orgData = Object.values(raw).filter(Boolean);
+                } else {
+                    orgData = [
+                        { name: "ส.อ.สรรเสริญ แก้วพรม", pos: "จนท.ศสส.บก.ควบคุม 2", img: "" },
+                        { name: "ส.อ.ชาติชาย ตรีแสน", pos: "จนท.ศสส.บก.ควบคุม 2", img: "" }
+                    ];
+                }
                 renderOrg();
             });
 
             db.ref('ops_comm/mission').on('value', snapshot => {
-                const mission = snapshot.val() || "ภารกิจปฏิบัติการทางการสื่อสารในการดำเนินการติดต่อสื่อสาร ระหว่าง บก.ควบคุม 2 กับ นขต., บก.ควบคุม 2 กับ นสศ. และ บก.ควบคุม 2 กับ กกล.ฯ";
-                document.getElementById('missionText').innerText = `"${mission}"`;
+                currentMission = snapshot.val() || "ภารกิจปฏิบัติการทางการสื่อสารในการดำเนินการติดต่อสื่อสาร ระหว่าง บก.ควบคุม 2 กับ นขต., บก.ควบคุม 2 กับ นสศ. และ บก.ควบคุม 2 กับ กกล.ฯ";
+                document.getElementById('missionText').innerText = `"${currentMission}"`;
             });
 
             db.ref('ops_comm/duties').on('value', snapshot => {
-                const duties = snapshot.val() || [];
-                renderDuties(duties);
+                dutiesData = toArr(snapshot.val());
+                renderDuties(dutiesData);
             });
 
             db.ref('ops_comm/tasks').on('value', snapshot => {
-                const tasks = snapshot.val() || [];
-                renderTasks(tasks);
+                tasksData = toArr(snapshot.val());
+                renderTasks(tasksData);
             });
 
             db.ref('ops_comm/daily_plan').on('value', snapshot => {
-                const plan = snapshot.val() || [];
-                renderDailyPlan(plan);
+                dailyPlanData = toArr(snapshot.val());
+                renderDailyPlan(dailyPlanData);
             });
 
             db.ref('ops_comm/transmission').on('value', snapshot => {
-                const trans = snapshot.val() || { t1: [], t2: [] };
-                renderTransmission(trans);
+                const raw = snapshot.val() || {};
+                transData = { t1: toArr(raw.t1), t2: toArr(raw.t2) };
+                renderTransmission(transData);
             });
 
             db.ref('ops_comm/contacts').on('value', snapshot => {
-                const contacts = snapshot.val() || { c1: [], c2: [] };
-                renderContacts(contacts);
+                const raw = snapshot.val() || {};
+                contactsData = { c1: toArr(raw.c1), c2: toArr(raw.c2) };
+                renderContacts(contactsData);
             });
         }
 

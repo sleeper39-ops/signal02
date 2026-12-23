@@ -12,7 +12,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
     
     <style>
-/* Shared Portal Theme โ€” matches index.html design system */
+/* Shared Portal Theme — matches index.html design system */
 @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap');
 
 :root {
@@ -227,27 +227,108 @@ body {
 
 /* Unified Card / Surface Polish */
 .portal-surface,
-.glass-card {
-    background: rgba(255, 255, 255, 0.96) !important;
+.glass-card,
+main .bg-white.border {
+    background: rgba(255, 255, 255, 0.97) !important;
     border-color: var(--portal-border) !important;
     box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
 }
 
-/* Softer, modern border-radius override for overly large 2.5rem containers */
-.rounded-\[2\.5rem\] {
-    border-radius: 1.25rem !important;
-}
-
+.rounded-\[2\.5rem\],
 .rounded-\[2rem\] {
     border-radius: 1.25rem !important;
 }
 
-/* Unified Form Focus */
+.rounded-\[1\.5rem\] {
+    border-radius: 1rem !important;
+}
+
+/* Unified Table Styling */
+main table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+main table thead tr {
+    background-color: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+main table thead th {
+    color: #475569 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+    padding-top: 0.9rem !important;
+    padding-bottom: 0.9rem !important;
+}
+
+main table tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.15s ease;
+}
+
+main table tbody tr:hover {
+    background-color: #f8fafc !important;
+}
+
+/* Unified Form Inputs */
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+main textarea,
+.fixed input:not([type="checkbox"]):not([type="radio"]),
+.fixed select,
+.fixed textarea {
+    border-radius: 0.75rem !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
 input:not([type="checkbox"]):not([type="radio"]):focus,
 select:focus,
 textarea:focus {
     outline: none;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    border-color: #3b82f6 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12) !important;
+}
+
+/* Unified Buttons */
+button {
+    transition: transform 0.15s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+button:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+button:not(:disabled):active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Unified Modal Backdrop & Box */
+.fixed.inset-0 > div.bg-white {
+    border-radius: 1.25rem !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }
 </style>
     <style>
@@ -294,9 +375,6 @@ textarea:focus {
                     </div>
                 </div>
                 <div class="portal-hero-actions">
-                    <button onclick="seedInitialData()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl flex items-center gap-2 text-sm transition-all shadow-lg shadow-amber-500/20">
-                        <i class="ph-bold ph-magic-wand"></i> โหลดข้อมูลตามรูปภาพ
-                    </button>
                     <button onclick="openCategoryModal()" class="bg-white/10 hover:bg-white/20 text-white font-bold px-4 py-2 rounded-xl flex items-center gap-2 text-sm transition-all border border-white/15">
                         <i class="ph-bold ph-folder-plus"></i> จัดการหมวดหมู่
                     </button>
